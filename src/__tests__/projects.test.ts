@@ -3,9 +3,9 @@ import { projects, getLocalizedProjects } from "../data/projects";
 import { Locale } from "../i18n/translations";
 
 describe("Projects data collection", () => {
-  it("exports projects array containing exactly 5 projects", () => {
+  it("exports projects array containing exactly 6 projects", () => {
     expect(Array.isArray(projects)).toBe(true);
-    expect(projects).toHaveLength(5);
+    expect(projects).toHaveLength(6);
   });
 
   it("ensures each project has valid required metadata fields", () => {
@@ -109,7 +109,7 @@ describe("Projects data collection", () => {
     const locales: Locale[] = ["en", "ua", "bg"];
     locales.forEach((locale) => {
       const list = getLocalizedProjects(locale);
-      expect(list).toHaveLength(5);
+      expect(list).toHaveLength(6);
       list.forEach((project) => {
         expect(project.subtitle.trim().length).toBeGreaterThan(0);
         expect(project.description.trim().length).toBeGreaterThan(0);

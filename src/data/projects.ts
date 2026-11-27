@@ -494,6 +494,117 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    id: 6,
+    slug: "home-management",
+    title: "Home Management",
+    subtitle: "Smart Device API & Monitoring Dashboard — .NET 10",
+    description:
+      "Full-stack .NET 10 IoT / edge device management platform with a virtual device simulator, auto-discovery, SQLite persistence, Swagger REST API, and a real-time Blazor dashboard with rule-based workflows.",
+    categories: ["fullstack"],
+    badge: "Open Source",
+    features: [
+      "Virtual smart device simulator (HomeManagementDeviceApi) exposing /info, /config, /command, /shutdown, and /restart endpoints with multi-instance launch profiles (Device1–Device4).",
+      "Automatic local port-range discovery (1235–1250 by default) that probes, registers, and polls running virtual devices with response-time and telemetry tracking.",
+      "SQLite persistence via Entity Framework Core storing managed devices, telemetry snapshots, command execution logs, workflow rules, and workflow audit logs.",
+      "REST Web API documented with Swagger / OpenAPI alongside a real-time Blazor Interactive Server dashboard and a background Trigger–Condition–Action workflow engine.",
+    ],
+    architecture: [
+      "Device Simulator: Minimal ASP.NET Core Web API exposing device telemetry and remote actions",
+      "Management Hub: Blazor Interactive Server + REST Controllers + EF Core / SQLite (homemanagement.db)",
+      "Automation: Background DeviceMonitorService polling & WorkflowEngineService rule evaluation",
+    ],
+    note: "Built for DataArt IT Camp 2026: Build Your Edge (Workshop 4), extending the starter repository VladislavAntonyuk/HomeManagementDeviceApi.",
+    tech: [
+      "C#",
+      ".NET 10",
+      "Blazor Server",
+      "ASP.NET Core",
+      "EF Core",
+      "SQLite",
+      "Swagger / OpenAPI",
+    ],
+    github: "https://github.com/Yaroslav-K-V/HomeManagementDeviceApi-main",
+    image: "/home-management-poster.jpg",
+    video: "/home-management-demo.mp4",
+    webm: "/home-management-demo.webm",
+    dossier: {
+      problemStatement:
+        "Managing distributed smart-home and edge devices requires unified discovery, reliable state persistence, remote command execution with auditability, and automated responses to telemetry thresholds without brittle manual polling.",
+      scopeObjectives: [
+        "Simulate multiple concurrent smart devices via configurable ASP.NET Core launch profiles (Device1–Device4).",
+        "Auto-discover and monitor devices across local port ranges with real-time online/offline status, temperature, and uptime metrics.",
+        "Persist device registry, command history, and workflow rules/logs in SQLite using Entity Framework Core.",
+        "Provide both a Swagger-documented REST API and a real-time Blazor Server UI with automated Trigger–Condition–Action workflows.",
+      ],
+      keyDecisions: [
+        {
+          title: "Shared Domain Contracts Across Simulator & Hub",
+          reasoning:
+            "Linked Shared/*.cs models (DeviceInfo, DeviceConfig, DeviceAction, CommandType) into both projects so the simulator and dashboard share strongly typed contracts without duplicating DTOs.",
+        },
+        {
+          title: "SQLite + EF Core DbContextFactory",
+          reasoning:
+            "Used IDbContextFactory<AppDbContext> with SQLite (homemanagement.db) and explicit schema initialization so Blazor Server circuits and background services safely access persistence concurrently.",
+        },
+        {
+          title: "Background WorkflowEngineService",
+          reasoning:
+            "Implemented a hosted BackgroundService evaluating Trigger–Condition–Action rules (e.g., TemperatureAbove, DeviceOffline, OnlineCountBelow) to dispatch remote device commands automatically.",
+        },
+      ],
+      stackMatrix: [
+        {
+          category: "Backend & Runtime",
+          items: [".NET 10", "C#", "ASP.NET Core Web API", "Minimal APIs"],
+        },
+        {
+          category: "Frontend & UI",
+          items: ["Blazor Interactive Server", "Razor Components", "HTML/CSS"],
+        },
+        {
+          category: "Data & API Docs",
+          items: ["Entity Framework Core", "SQLite", "Swashbuckle (Swagger)"],
+        },
+        {
+          category: "Architecture & Automation",
+          items: [
+            "Port-Range Auto-Discovery",
+            "Trigger–Condition–Action Engine",
+            "Shared Contracts",
+          ],
+        },
+      ],
+      metrics: [
+        { label: "Runtime", value: ".NET 10 full-stack" },
+        { label: "Persistence", value: "SQLite + EF Core" },
+        { label: "API Docs", value: "Swagger / OpenAPI" },
+      ],
+      architectureLayers: [
+        {
+          name: "Virtual Device Simulator",
+          detail:
+            "HomeManagementDeviceApi exposing /info, /config, /command, /shutdown, and /restart across Device1–Device4 profiles",
+        },
+        {
+          name: "Discovery & Monitoring",
+          detail:
+            "DeviceMonitorService scanning local ports (1235–1250), polling telemetry, and tracking response latency",
+        },
+        {
+          name: "Persistence & REST API",
+          detail:
+            "AppDbContext (SQLite) and DevicesController with Swagger UI for device CRUD, refresh, discovery, and command logs",
+        },
+        {
+          name: "Blazor UI & Workflow Engine",
+          detail:
+            "Interactive Server dashboard and WorkflowEngineService automating actions from live telemetry triggers and conditions",
+        },
+      ],
+    },
+  },
 ];
 
 type ProjectTranslation = Pick<
@@ -943,6 +1054,99 @@ const projectTranslations: Record<
         ],
       },
     },
+    "home-management": {
+      subtitle: "Smart Device API та дашборд моніторингу — .NET 10",
+      description:
+        "Full-stack .NET 10 рішення для керування IoT / edge-пристроями: симулятор віртуальних пристроїв, автовиявлення, збереження в SQLite, REST API зі Swagger та Blazor-дашборд із рушієм автоматичних сценаріїв.",
+      features: [
+        "Симулятор віртуальних смарт-пристроїв (HomeManagementDeviceApi) з ендпоїнтами /info, /config, /command, /shutdown та /restart і профілями запуску Device1–Device4.",
+        "Автоматичне сканування діапазону локальних портів (1235–1250 за замовчуванням) для виявлення, реєстрації та опитування пристроїв із відстеженням часу відгуку.",
+        "Збереження в SQLite через Entity Framework Core: реєстр пристроїв, останні знімки телеметрії, історія команд, правила та логи воркфлоу.",
+        "REST Web API зі Swagger / OpenAPI, інтерактивний дашборд на Blazor Server та фоновий рушій сценаріїв «Тригер → Умова → Дія».",
+      ],
+      architecture: [
+        "Симулятор пристроїв: Minimal ASP.NET Core Web API для телеметрії та віддалених команд",
+        "Центр керування: Blazor Interactive Server + REST-контролери + EF Core / SQLite (homemanagement.db)",
+        "Автоматизація: фоновий моніторинг DeviceMonitorService та рушій правил WorkflowEngineService",
+      ],
+      note: "Створено в межах DataArt IT Camp 2026: Build Your Edge (Workshop 4) на базі стартового репозиторію VladislavAntonyuk/HomeManagementDeviceApi.",
+      dossier: {
+        problemStatement:
+          "Керування розподіленими smart-home та edge-пристроями потребує єдиного механізму виявлення, надійного збереження стану, аудиту віддалених команд та автоматичної реакції на зміну телеметрії без ручного опитування.",
+        scopeObjectives: [
+          "Симуляція кількох одночасних віртуальних пристроїв через профілі запуску ASP.NET Core (Device1–Device4).",
+          "Автовиявлення та моніторинг пристроїв у діапазоні локальних портів зі статусом онлайн/офлайн, температурою та uptime.",
+          "Збереження реєстру пристроїв, журналу команд та правил воркфлоу в SQLite через Entity Framework Core.",
+          "Надання REST API зі Swagger та реального часу Blazor Server інтерфейсу з автоматизованими сценаріями «Тригер → Умова → Дія».",
+        ],
+        keyDecisions: [
+          {
+            title: "Спільні доменні контракти між симулятором і хабом",
+            reasoning:
+              "Файли Shared/*.cs (DeviceInfo, DeviceConfig, DeviceAction, CommandType) підключено до обох проєктів, що гарантує сувору типізацію без дублювання DTO.",
+          },
+          {
+            title: "SQLite + EF Core DbContextFactory",
+            reasoning:
+              "Використано IDbContextFactory<AppDbContext> із SQLite (homemanagement.db) та явною ініціалізацією схеми для безпечного конкурентного доступу з Blazor-сесій і фонових сервісів.",
+          },
+          {
+            title: "Фоновий рушій WorkflowEngineService",
+            reasoning:
+              "Реалізовано BackgroundService для перевірки правил «Тригер → Умова → Дія» (наприклад, TemperatureAbove, DeviceOffline, OnlineCountBelow) та автоматичного запуску команд.",
+          },
+        ],
+        stackMatrix: [
+          {
+            category: "Бекенд і рантайм",
+            items: [".NET 10", "C#", "ASP.NET Core Web API", "Minimal APIs"],
+          },
+          {
+            category: "Фронтенд і UI",
+            items: ["Blazor Interactive Server", "Razor-компоненти", "HTML/CSS"],
+          },
+          {
+            category: "Дані та API-документація",
+            items: ["Entity Framework Core", "SQLite", "Swashbuckle (Swagger)"],
+          },
+          {
+            category: "Архітектура й автоматизація",
+            items: [
+              "Автовиявлення за портами",
+              "Рушій Trigger–Condition–Action",
+              "Спільні контракти",
+            ],
+          },
+        ],
+        metrics: [
+          { label: "Рантайм", value: ".NET 10 full-stack" },
+          { label: "Сховище", value: "SQLite + EF Core" },
+          { label: "API-доки", value: "Swagger / OpenAPI" },
+        ],
+        architectureLayers: [
+          {
+            name: "Симулятор віртуальних пристроїв",
+            detail:
+              "HomeManagementDeviceApi з ендпоїнтами /info, /config, /command, /shutdown і /restart для профілів Device1–Device4",
+          },
+          {
+            name: "Виявлення та моніторинг",
+            detail:
+              "DeviceMonitorService для сканування локальних портів (1235–1250), опитування телеметрії та вимірювання затримки",
+          },
+          {
+            name: "Персистентність і REST API",
+            detail:
+              "AppDbContext (SQLite) та DevicesController зі Swagger UI для керування пристроями, оновлення й логів команд",
+          },
+          {
+            name: "Blazor UI та рушій сценаріїв",
+            detail:
+              "Інтерактивний серверний дашборд і WorkflowEngineService для автоматичного виконання дій за тригерами та умовами",
+          },
+        ],
+      },
+    },
   },
   bg: {
     meetbadi: {
@@ -1375,6 +1579,99 @@ const projectTranslations: Record<
             name: "Сигурност и Пароли",
             detail:
               "Интеграция с macOS Keychain Services за сигурно извличане на данни за достъп",
+          },
+        ],
+      },
+    },
+    "home-management": {
+      subtitle: "Smart Device API и табло за наблюдение — .NET 10",
+      description:
+        "Full-stack .NET 10 решение за управление на IoT / edge устройства: симулатор на виртуални устройства, автоматично откриване, SQLite съхранение, Swagger REST API и Blazor табло с машина за автоматизирани работни процеси.",
+      features: [
+        "Симулатор на виртуални смарт устройства (HomeManagementDeviceApi) с крайни точки /info, /config, /command, /shutdown и /restart и профили Device1–Device4.",
+        "Автоматично сканиране на локални портове (1235–1250 по подразбиране) за откриване, регистриране и опресняване на устройства с проследяване на времето за отговор.",
+        "Съхранение в SQLite чрез Entity Framework Core: управлявани устройства, телеметрия, история на командите, правила и логове на работните процеси.",
+        "REST Web API със Swagger / OpenAPI, интерактивно Blazor Server табло в реално време и фонова машина за правила „Тригер → Условие → Действие“.",
+      ],
+      architecture: [
+        "Симулатор на устройства: Minimal ASP.NET Core Web API за телеметрия и отдалечени команди",
+        "Център за управление: Blazor Interactive Server + REST контролери + EF Core / SQLite (homemanagement.db)",
+        "Автоматизация: фонов DeviceMonitorService и машина за правила WorkflowEngineService",
+      ],
+      note: "Създадено в рамките на DataArt IT Camp 2026: Build Your Edge (Workshop 4) на базата на стартовото хранилище VladislavAntonyuk/HomeManagementDeviceApi.",
+      dossier: {
+        problemStatement:
+          "Управлението на разпределени smart-home и edge устройства изисква единно откриване, надеждно съхранение на състоянието, одит на изпълнените команди и автоматична реакция при промяна на телеметрията.",
+        scopeObjectives: [
+          "Симулация на множество паралелни виртуални устройства чрез ASP.NET Core профили (Device1–Device4).",
+          "Автоматично откриване и наблюдение на устройства в локален диапазон от портове със статус онлайн/офлайн, температура и uptime.",
+          "Съхранение на регистъра на устройствата, историята на командите и правилата в SQLite чрез Entity Framework Core.",
+          "Предоставяне на REST API със Swagger и Blazor Server интерфейс в реално време с автоматизирани процеси „Тригер → Условие → Действие“.",
+        ],
+        keyDecisions: [
+          {
+            title: "Споделени домейнови договори между симулатора и хъба",
+            reasoning:
+              "Файловете Shared/*.cs (DeviceInfo, DeviceConfig, DeviceAction, CommandType) са включени в двата проекта, осигурявайки силна типизация без дублиране на DTO.",
+          },
+          {
+            title: "SQLite + EF Core DbContextFactory",
+            reasoning:
+              "Използван е IDbContextFactory<AppDbContext> със SQLite (homemanagement.db) и явна инициализация на схемата за безопасен паралелен достъп от Blazor и фонови услуги.",
+          },
+          {
+            title: "Фонова услуга WorkflowEngineService",
+            reasoning:
+              "Реализиран е BackgroundService, който оценява правила „Тригер → Условие → Действие“ (напр. TemperatureAbove, DeviceOffline, OnlineCountBelow) и изпълнява команди автоматично.",
+          },
+        ],
+        stackMatrix: [
+          {
+            category: "Бекенд и среда",
+            items: [".NET 10", "C#", "ASP.NET Core Web API", "Minimal APIs"],
+          },
+          {
+            category: "Фронтенд и UI",
+            items: ["Blazor Interactive Server", "Razor компоненти", "HTML/CSS"],
+          },
+          {
+            category: "Данни и API документация",
+            items: ["Entity Framework Core", "SQLite", "Swashbuckle (Swagger)"],
+          },
+          {
+            category: "Архитектура и автоматизация",
+            items: [
+              "Автоматично откриване по портове",
+              "Машина Trigger–Condition–Action",
+              "Споделени договори",
+            ],
+          },
+        ],
+        metrics: [
+          { label: "Среда", value: ".NET 10 full-stack" },
+          { label: "База данни", value: "SQLite + EF Core" },
+          { label: "API документи", value: "Swagger / OpenAPI" },
+        ],
+        architectureLayers: [
+          {
+            name: "Симулатор на виртуални устройства",
+            detail:
+              "HomeManagementDeviceApi с крайни точки /info, /config, /command, /shutdown и /restart за профили Device1–Device4",
+          },
+          {
+            name: "Откриване и наблюдение",
+            detail:
+              "DeviceMonitorService за сканиране на локални портове (1235–1250), събиране на телеметрия и измерване на времезакъснението",
+          },
+          {
+            name: "Съхранение и REST API",
+            detail:
+              "AppDbContext (SQLite) и DevicesController със Swagger UI за управление на устройства, опресняване и логове",
+          },
+          {
+            name: "Blazor UI и работни процеси",
+            detail:
+              "Интерактивно сървърно табло и WorkflowEngineService за автоматично изпълнение на действия по тригери и условия",
           },
         ],
       },

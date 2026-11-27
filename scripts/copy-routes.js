@@ -126,6 +126,27 @@ const ROUTE_METADATA = {
         url: 'https://yaroslav-k-v.github.io/'
       }
     }
+  },
+  'projects/home-management': {
+    title: 'Home Management — Yaroslav Krupoder',
+    canonical: 'https://yaroslav-k-v.github.io/projects/home-management/',
+    url: 'https://yaroslav-k-v.github.io/projects/home-management/',
+    description:
+      'Full-stack .NET 10 IoT / edge device management platform with virtual device simulator, SQLite persistence, Swagger REST API, and Blazor dashboard.',
+    image: 'https://yaroslav-k-v.github.io/home-management-poster.jpg',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Home Management',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Cross-platform',
+      description: 'Full-stack .NET 10 smart device API, auto-discovery hub, and Blazor monitoring dashboard with rule-based workflows.',
+      author: {
+        '@type': 'Person',
+        name: 'Yaroslav Krupoder',
+        url: 'https://yaroslav-k-v.github.io/'
+      }
+    }
   }
 };
 
