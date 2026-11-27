@@ -1103,7 +1103,11 @@ const projectTranslations: Record<
           },
           {
             category: "Фронтенд і UI",
-            items: ["Blazor Interactive Server", "Razor-компоненти", "HTML/CSS"],
+            items: [
+              "Blazor Interactive Server",
+              "Razor-компоненти",
+              "HTML/CSS",
+            ],
           },
           {
             category: "Дані та API-документація",
@@ -1632,7 +1636,11 @@ const projectTranslations: Record<
           },
           {
             category: "Фронтенд и UI",
-            items: ["Blazor Interactive Server", "Razor компоненти", "HTML/CSS"],
+            items: [
+              "Blazor Interactive Server",
+              "Razor компоненти",
+              "HTML/CSS",
+            ],
           },
           {
             category: "Данни и API документация",
