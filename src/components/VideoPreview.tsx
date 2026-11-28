@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 
 interface VideoPreviewProps {
@@ -19,15 +19,26 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
   webm,
   poster,
   alt,
-  className = "w-full max-h-80 object-contain bg-[#101010]",
+  className = "w-full aspect-video max-h-80 object-contain bg-[#101010]",
 }) => {
   const [tapped, setTapped] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [stillMode] = useState<boolean>(
     () =>
       typeof window !== "undefined" &&
       (window.matchMedia("(max-width: 640px)").matches ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches),
   );
+
+  useEffect(() => {
+    setTapped(false);
+  }, [src]);
+
+  useEffect(() => {
+    if (tapped && videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  }, [tapped]);
 
   const webmSource =
     webm ||
@@ -42,13 +53,18 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
             e.stopPropagation();
             setTapped(true);
           }}
-          className="relative block w-full aspect-video cursor-pointer"
+          className="relative flex items-center justify-center w-full aspect-video bg-[#101010] overflow-hidden cursor-pointer"
           aria-label={`Play ${alt}`}
         >
           {poster ? (
-            <img src={poster} alt={alt} loading="lazy" className={className} />
+            <img
+              src={poster}
+              alt={alt}
+              loading="lazy"
+              className={`${className} h-full`}
+            />
           ) : (
-            <span className={`block ${className}`} />
+            <span className={`block ${className} h-full`} />
           )}
           <span className="absolute inset-0 flex items-center justify-center">
             <span className="p-3 rounded-[3px] bg-[#101010]/80 border border-[#3d3a39]">
@@ -63,8 +79,9 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
   return (
     <div className="overflow-hidden rounded-[3px] border border-[#3d3a39]">
       <video
+        ref={videoRef}
         poster={poster}
-        autoPlay={!stillMode}
+        autoPlay={!stillMode || tapped}
         muted
         loop
         playsInline

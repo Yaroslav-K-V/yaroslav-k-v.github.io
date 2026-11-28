@@ -346,7 +346,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {...({ closedby: "any" } as React.HTMLAttributes<HTMLDialogElement>)}
       onClose={onClose}
       onKeyDown={handleKeyDown}
-      className="m-auto mt-[10vh] w-[calc(100%-1.5rem)] max-w-xl rounded-panel bg-surface text-bone border border-stroke shadow-2xl p-0 backdrop:bg-canvas/75 backdrop:backdrop-blur-md open:flex open:flex-col overflow-hidden"
+      className="m-auto mt-[6dvh] sm:mt-[10dvh] w-[calc(100%-1.5rem)] max-w-xl rounded-panel bg-surface text-bone border border-stroke shadow-2xl p-0 backdrop:bg-canvas/75 backdrop:backdrop-blur-md open:flex open:flex-col overflow-hidden"
     >
       {/* Search Bar Header */}
       <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stroke bg-canvas/60">
@@ -376,7 +376,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <form method="dialog">
           <button
             type="submit"
-            className="px-2 py-0.5 rounded-control bg-surface border border-stroke font-mono text-[11px] text-granite hover:text-bone hover:border-graphite transition-colors"
+            className="inline-flex items-center justify-center px-2 py-0.5 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:px-3 rounded-control bg-surface border border-stroke font-mono text-[11px] text-granite hover:text-bone hover:border-graphite transition-colors"
           >
             Esc
           </button>
@@ -384,7 +384,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       </div>
 
       {/* Results List */}
-      <div className="max-h-[60vh] overflow-y-auto p-2 space-y-3">
+      <div className="max-h-[60dvh] overflow-y-auto p-2 space-y-3">
         {filteredItems.length === 0 ? (
           <div className="py-10 text-center text-sm text-granite font-mono">
             {t.cmdPalette.noResults}

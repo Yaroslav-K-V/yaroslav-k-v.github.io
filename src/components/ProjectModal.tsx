@@ -34,6 +34,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   const triggerRef = useRef<HTMLElement | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const tabsBarRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -42,12 +44,24 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       project
     : null;
 
-  // Reset tab to 'all' whenever a new project is selected
+  // Reset tab to 'all' and scroll to top whenever a new project is selected
   useEffect(() => {
     if (project) {
       setActiveTab("all");
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = 0;
+      }
     }
   }, [project]);
+
+  const handleTabSelect = (tabId: ModalTab) => {
+    setActiveTab(tabId);
+    const container = scrollContainerRef.current;
+    const tabsEl = tabsBarRef.current;
+    if (container && tabsEl && container.scrollTop > tabsEl.offsetTop) {
+      container.scrollTo({ top: tabsEl.offsetTop, behavior: "smooth" });
+    }
+  };
 
   // Focus trap, keyboard listeners and focus restoration
   useEffect(() => {
@@ -225,7 +239,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   return (
     <AnimatePresence>
       {activeProject && dossier && status && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-hidden overscroll-contain">
           {/* Backdrop with Deep Blur */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -246,11 +260,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative w-full max-w-4xl max-h-[90dvh] sm:max-h-[88dvh] flex flex-col glass-panel text-bone rounded-t-[12px] sm:rounded-panel border border-stroke backdrop-blur-2xl z-10 overflow-hidden outline-none"
+            className="relative w-full max-w-4xl max-h-[92dvh] sm:max-h-[88dvh] flex flex-col glass-panel text-bone !rounded-t-[14px] !rounded-b-none sm:!rounded-panel border border-stroke backdrop-blur-2xl z-10 overflow-hidden outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Dossier Metadata Ribbon */}
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-8 py-3.5 border-b border-stroke bg-canvas/70 font-mono text-xs">
+            <div className="shrink-0 flex items-center justify-between gap-2 px-4 sm:px-8 py-2 sm:py-3 border-b border-stroke bg-canvas/85 font-mono text-xs">
               <div className="flex items-center gap-3">
                 <span className="font-bold tracking-wider text-chalk">
                   {specNumber}
@@ -272,43 +286,319 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 </span>
                 <button
                   ref={closeButtonRef}
+                  type="button"
                   onClick={onClose}
-                  className="inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-2.5 py-1 rounded-control text-granite hover:text-bone hover:bg-stroke/40 transition-colors text-xs font-mono"
+                  className="inline-flex items-center justify-center gap-1 -mr-2 sm:mr-0 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-2.5 py-1 rounded-control text-granite hover:text-bone hover:bg-stroke/40 transition-colors text-xs font-mono"
                   aria-label={t.modal.close}
                 >
-                  <span>[ESC]</span>
-                  <X className="w-4 h-4 ml-0.5" />
+                  <span className="hidden sm:inline">[ESC]</span>
+                  <X className="w-4 h-4 sm:ml-0.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Dossier Header Info & Primary Actions */}
-            <div className="px-5 sm:px-8 pt-6 pb-4 border-b border-stroke space-y-4">
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-                <div>
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-granite">
-                    {t.modal.projectDetailsEyebrow}
-                  </span>
-                  <h2
-                    id="dossier-title"
-                    className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-chalk mt-0.5"
-                  >
-                    {activeProject.title}
-                  </h2>
-                  <p className="text-sm sm:text-base font-medium text-stone mt-1">
-                    {activeProject.subtitle}
-                  </p>
+            {/* Unified Scrollable Dossier Body */}
+            <div
+              ref={scrollContainerRef}
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain"
+            >
+              {/* Dossier Header Info & Quick Metrics (scrolls away cleanly on mobile) */}
+              <div className="px-4 sm:px-8 pt-4 sm:pt-6 pb-4 space-y-3.5 sm:space-y-4">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-3.5 sm:gap-4">
+                  <div>
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-granite">
+                      {t.modal.projectDetailsEyebrow}
+                    </span>
+                    <h2
+                      id="dossier-title"
+                      className="text-xl sm:text-3xl font-bold tracking-[-0.03em] text-chalk mt-0.5"
+                    >
+                      {activeProject.title}
+                    </h2>
+                    <p className="text-sm sm:text-base font-medium text-stone mt-1">
+                      {activeProject.subtitle}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                    {activeProject.url && (
+                      <a
+                        href={activeProject.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 [@media(pointer:coarse)]:min-h-[44px] rounded-control bg-bone text-canvas font-mono text-xs font-semibold hover:bg-chalk transition-colors"
+                      >
+                        <span>{t.modal.openService}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    {activeProject.github && (
+                      <a
+                        href={activeProject.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 [@media(pointer:coarse)]:min-h-[44px] rounded-control border border-stroke bg-canvas/60 text-bone font-mono text-xs font-medium hover:bg-stroke/40 transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" />
+                        <span>{t.modal.openGithub}</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+
+                {/* Quick Metrics Bar */}
+                <div
+                  className={`grid grid-cols-2 gap-2.5 sm:gap-3 pt-1 ${
+                    dossier.metrics.length > 2 ? "sm:grid-cols-3" : ""
+                  }`}
+                >
+                  {dossier.metrics.map((m, idx) => (
+                    <div
+                      key={idx}
+                      className={`p-2.5 rounded-control bg-canvas/60 border border-stroke font-mono ${
+                        dossier.metrics.length % 2 === 1 &&
+                        idx === dossier.metrics.length - 1
+                          ? "col-span-2 sm:col-span-1"
+                          : ""
+                      }`}
+                    >
+                      <div className="text-[10px] text-granite uppercase tracking-wider">
+                        {m.label}
+                      </div>
+                      <div className="text-xs font-bold text-bone mt-0.5">
+                        {m.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Sticky Navigation Tabs */}
+              <div
+                ref={tabsBarRef}
+                className="sticky top-0 z-20 bg-[#1d1a18]/95 backdrop-blur-md border-y border-stroke px-4 sm:px-8 py-1.5"
+              >
+                <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+                  {tabs.map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => handleTabSelect(tab.id)}
+                      className={`inline-flex items-center justify-center shrink-0 px-3 py-1.5 [@media(pointer:coarse)]:min-h-[44px] rounded-control text-xs font-mono whitespace-nowrap transition-all border ${
+                        activeTab === tab.id
+                          ? "bg-bone text-canvas border-bone font-semibold"
+                          : "bg-transparent text-granite border-transparent hover:text-bone hover:bg-stroke/40"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Dossier Sections */}
+              <div className="px-4 sm:px-8 py-5 sm:py-6 space-y-7 sm:space-y-8">
+                {/* SECTION 1: PROBLEM STATEMENT & ENGINEERING SCOPE */}
+                {(activeTab === "all" || activeTab === "overview") && (
+                  <section className="space-y-4">
+                    {(activeProject.video || activeProject.image) && (
+                      <VideoPreview
+                        src={activeProject.video ?? activeProject.image ?? ""}
+                        webm={activeProject.webm}
+                        poster={activeProject.image}
+                        alt={`${activeProject.title} demo`}
+                      />
+                    )}
+                    <div className="flex items-center justify-between border-b border-stroke pb-2">
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-chalk flex items-center gap-2">
+                        <Terminal className="w-3.5 h-3.5 text-signal" />
+                        <span>{t.modal.section01Title}</span>
+                      </h3>
+                    </div>
+
+                    <div className="p-4 rounded-panel bg-canvas/55 border border-stroke/80 space-y-3">
+                      <div className="text-xs font-mono text-granite uppercase tracking-wider">
+                        {t.modal.problemStatement}
+                      </div>
+                      <p className="text-sm text-stone leading-relaxed">
+                        {dossier.problemStatement}
+                      </p>
+                    </div>
+
+                    <div className="space-y-2 pt-1">
+                      <div className="text-xs font-mono text-granite uppercase tracking-wider">
+                        {t.modal.scopeObjectives}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {dossier.scopeObjectives.map((obj, i) => (
+                          <div
+                            key={i}
+                            className="p-3 rounded-control bg-canvas/55 border border-stroke/80 flex items-start gap-2.5 text-xs text-stone"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-signal flex-shrink-0 mt-0.5" />
+                            <span>{obj}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                )}
+
+                {/* SECTION 2: TECHNICAL ARCHITECTURE & KEY DECISIONS */}
+                {(activeTab === "all" || activeTab === "architecture") && (
+                  <section className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-stroke pb-2">
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-chalk flex items-center gap-2">
+                        <Layers className="w-3.5 h-3.5 text-signal" />
+                        <span>{t.modal.section02Title}</span>
+                      </h3>
+                    </div>
+
+                    {/* Layered System Topology */}
+                    <div className="space-y-2">
+                      <div className="text-xs font-mono text-granite uppercase tracking-wider">
+                        {t.modal.howItsBuilt}
+                      </div>
+                      <div className="space-y-2 font-mono">
+                        {dossier.architectureLayers.map((layer, lIdx) => (
+                          <div
+                            key={lIdx}
+                            className="p-3 rounded-control bg-canvas/55 border border-stroke/80 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-xs"
+                          >
+                            <div className="flex items-center gap-2 font-bold text-bone">
+                              <span className="text-signal">
+                                [{String(lIdx + 1).padStart(2, "0")}]
+                              </span>
+                              <span>{layer.name}</span>
+                            </div>
+                            <div className="text-stone font-sans sm:font-mono text-xs">
+                              {layer.detail}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Key Technical Decisions & Tradeoffs */}
+                    <div className="space-y-3 pt-2">
+                      <div className="text-xs font-mono text-granite uppercase tracking-wider">
+                        {t.modal.keyDecisions}
+                      </div>
+                      <div className="space-y-2.5">
+                        {dossier.keyDecisions.map((dec, dIdx) => (
+                          <div
+                            key={dIdx}
+                            className="p-4 rounded-panel bg-canvas/55 border border-stroke/80 space-y-1.5"
+                          >
+                            <div className="text-xs font-bold font-mono text-bone flex items-center gap-2">
+                              <Cpu className="w-3.5 h-3.5 text-signal" />
+                              <span>{dec.title}</span>
+                            </div>
+                            <p className="text-xs sm:text-sm text-stone leading-relaxed pl-5">
+                              {dec.reasoning}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                )}
+
+                {/* SECTION 3: TECH STACK MATRIX */}
+                {(activeTab === "all" || activeTab === "tech") && (
+                  <section className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-stroke pb-2">
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-chalk flex items-center gap-2">
+                        <Boxes className="w-3.5 h-3.5 text-signal" />
+                        <span>{t.modal.section03Title}</span>
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {dossier.stackMatrix.map((group, gIdx) => (
+                        <div
+                          key={gIdx}
+                          className="p-4 rounded-panel bg-canvas/55 border border-stroke/80 space-y-2.5"
+                        >
+                          <div className="text-xs font-mono font-bold uppercase tracking-wider text-bone flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-[2px] bg-signal" />
+                            <span>{group.category}</span>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {group.items.map((item) => (
+                              <span
+                                key={item}
+                                className="text-xs font-mono px-2.5 py-1 rounded-control bg-surface border border-stroke text-stone"
+                              >
+                                {item}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* SECTION 4: RESULTS, CAPABILITIES & METRICS */}
+                {(activeTab === "all" || activeTab === "metrics") && (
+                  <section className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-stroke pb-2">
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-chalk flex items-center gap-2">
+                        <Activity className="w-3.5 h-3.5 text-signal" />
+                        <span>{t.modal.section04Title}</span>
+                      </h3>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="text-xs font-mono text-granite uppercase tracking-wider">
+                        {t.modal.checklistLabel}
+                      </div>
+                      <div className="grid grid-cols-1 gap-2 font-mono text-xs">
+                        {activeProject.features.map((feat, fIdx) => (
+                          <div
+                            key={fIdx}
+                            className="p-3 rounded-control bg-canvas/55 border border-stroke/80 flex items-start gap-2.5 text-stone"
+                          >
+                            <ShieldCheck className="w-4 h-4 text-signal flex-shrink-0 mt-0.5" />
+                            <span className="font-sans sm:font-mono leading-relaxed">
+                              {feat}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {activeProject.note && (
+                      <div className="p-4 rounded-panel bg-canvas/70 border border-stroke font-mono text-xs space-y-1">
+                        <div className="text-[10px] text-granite uppercase tracking-wider">
+                          {t.modal.notesLabel}
+                        </div>
+                        <p className="text-stone italic">
+                          {activeProject.note}
+                        </p>
+                      </div>
+                    )}
+                  </section>
+                )}
+              </div>
+
+              {/* Mobile Inline Footer (scrolls at end of dossier, respects safe-area-inset-bottom) */}
+              <div className="px-4 pt-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] border-t border-stroke bg-canvas/70 flex flex-wrap items-center justify-between gap-3 font-mono text-xs sm:hidden">
+                <div className="flex items-center gap-2 text-granite">
+                  <span className="w-2 h-2 rounded-[2px] bg-signal" />
+                  <span>{t.modal.footerEnd}</span>
+                </div>
+
+                <div className="flex items-center gap-3">
                   {activeProject.url && (
                     <a
                       href={activeProject.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-control bg-bone text-canvas font-mono text-xs font-semibold hover:bg-chalk transition-colors"
+                      className="inline-flex items-center gap-1 [@media(pointer:coarse)]:min-h-[44px] text-signal hover:underline"
                     >
-                      <span>{t.modal.openService}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>{t.modal.liveServiceLink}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
                   {activeProject.github && (
@@ -316,241 +606,25 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       href={activeProject.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-control border border-stroke bg-canvas/60 text-bone font-mono text-xs font-medium hover:bg-stroke/40 transition-colors"
+                      className="inline-flex items-center gap-1 [@media(pointer:coarse)]:min-h-[44px] text-stone hover:text-bone hover:underline"
                     >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      <span>{t.modal.openGithub}</span>
+                      <span>{t.modal.repositoryLink}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex items-center justify-center px-3.5 py-2 [@media(pointer:coarse)]:min-h-[44px] rounded-control bg-stroke text-bone hover:bg-graphite transition-colors font-medium"
+                  >
+                    {t.modal.closeBtn}
+                  </button>
                 </div>
               </div>
-
-              {/* Quick Metrics Bar */}
-              <div
-                className={`grid grid-cols-2 gap-3 pt-2 ${
-                  dossier.metrics.length > 2 ? "sm:grid-cols-3" : ""
-                }`}
-              >
-                {dossier.metrics.map((m, idx) => (
-                  <div
-                    key={idx}
-                    className="p-2.5 rounded-control bg-canvas/60 border border-stroke font-mono"
-                  >
-                    <div className="text-[10px] text-granite uppercase tracking-wider">
-                      {m.label}
-                    </div>
-                    <div className="text-xs font-bold text-bone mt-0.5">
-                      {m.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Navigation Tabs */}
-              <div className="flex items-center gap-2 overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0 pt-2 pb-1 scrollbar-none border-t border-stroke/60">
-                {tabs.map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`px-3 py-2.5 sm:py-1.5 min-h-[44px] sm:min-h-0 rounded-control text-xs font-mono whitespace-nowrap transition-all border ${
-                      activeTab === tab.id
-                        ? "bg-bone text-canvas border-bone font-semibold"
-                        : "bg-transparent text-granite border-transparent hover:text-bone hover:bg-stroke/40"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            {/* Dossier Scrollable Content Body */}
-            <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-6 space-y-8">
-              {/* SECTION 1: PROBLEM STATEMENT & ENGINEERING SCOPE */}
-              {(activeTab === "all" || activeTab === "overview") && (
-                <section className="space-y-4">
-                  {(activeProject.video || activeProject.image) && (
-                    <VideoPreview
-                      src={activeProject.video ?? activeProject.image ?? ""}
-                      webm={activeProject.webm}
-                      poster={activeProject.image}
-                      alt={`${activeProject.title} demo`}
-                    />
-                  )}
-                  <div className="flex items-center justify-between border-b border-stroke pb-2">
-                    <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-chalk flex items-center gap-2">
-                      <Terminal className="w-3.5 h-3.5 text-signal" />
-                      <span>{t.modal.section01Title}</span>
-                    </h3>
-                  </div>
-
-                  <div className="p-4 rounded-panel bg-canvas/55 border border-stroke/80 space-y-3">
-                    <div className="text-xs font-mono text-granite uppercase tracking-wider">
-                      {t.modal.problemStatement}
-                    </div>
-                    <p className="text-sm text-stone leading-relaxed">
-                      {dossier.problemStatement}
-                    </p>
-                  </div>
-
-                  <div className="space-y-2 pt-1">
-                    <div className="text-xs font-mono text-granite uppercase tracking-wider">
-                      {t.modal.scopeObjectives}
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {dossier.scopeObjectives.map((obj, i) => (
-                        <div
-                          key={i}
-                          className="p-3 rounded-control bg-canvas/55 border border-stroke/80 flex items-start gap-2.5 text-xs text-stone"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-signal flex-shrink-0 mt-0.5" />
-                          <span>{obj}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              )}
-
-              {/* SECTION 2: TECHNICAL ARCHITECTURE & KEY DECISIONS */}
-              {(activeTab === "all" || activeTab === "architecture") && (
-                <section className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-stroke pb-2">
-                    <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-chalk flex items-center gap-2">
-                      <Layers className="w-3.5 h-3.5 text-signal" />
-                      <span>{t.modal.section02Title}</span>
-                    </h3>
-                  </div>
-
-                  {/* Layered System Topology */}
-                  <div className="space-y-2">
-                    <div className="text-xs font-mono text-granite uppercase tracking-wider">
-                      {t.modal.howItsBuilt}
-                    </div>
-                    <div className="space-y-2 font-mono">
-                      {dossier.architectureLayers.map((layer, lIdx) => (
-                        <div
-                          key={lIdx}
-                          className="p-3 rounded-control bg-canvas/55 border border-stroke/80 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-xs"
-                        >
-                          <div className="flex items-center gap-2 font-bold text-bone">
-                            <span className="text-signal">
-                              [{String(lIdx + 1).padStart(2, "0")}]
-                            </span>
-                            <span>{layer.name}</span>
-                          </div>
-                          <div className="text-stone font-sans sm:font-mono text-xs">
-                            {layer.detail}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Key Technical Decisions & Tradeoffs */}
-                  <div className="space-y-3 pt-2">
-                    <div className="text-xs font-mono text-granite uppercase tracking-wider">
-                      {t.modal.keyDecisions}
-                    </div>
-                    <div className="space-y-2.5">
-                      {dossier.keyDecisions.map((dec, dIdx) => (
-                        <div
-                          key={dIdx}
-                          className="p-4 rounded-panel bg-canvas/55 border border-stroke/80 space-y-1.5"
-                        >
-                          <div className="text-xs font-bold font-mono text-bone flex items-center gap-2">
-                            <Cpu className="w-3.5 h-3.5 text-signal" />
-                            <span>{dec.title}</span>
-                          </div>
-                          <p className="text-xs sm:text-sm text-stone leading-relaxed pl-5">
-                            {dec.reasoning}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              )}
-
-              {/* SECTION 3: TECH STACK MATRIX */}
-              {(activeTab === "all" || activeTab === "tech") && (
-                <section className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-stroke pb-2">
-                    <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-chalk flex items-center gap-2">
-                      <Boxes className="w-3.5 h-3.5 text-signal" />
-                      <span>{t.modal.section03Title}</span>
-                    </h3>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {dossier.stackMatrix.map((group, gIdx) => (
-                      <div
-                        key={gIdx}
-                        className="p-4 rounded-panel bg-canvas/55 border border-stroke/80 space-y-2.5"
-                      >
-                        <div className="text-xs font-mono font-bold uppercase tracking-wider text-bone flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-[2px] bg-signal" />
-                          <span>{group.category}</span>
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {group.items.map((item) => (
-                            <span
-                              key={item}
-                              className="text-xs font-mono px-2.5 py-1 rounded-control bg-surface border border-stroke text-stone"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* SECTION 4: RESULTS, CAPABILITIES & METRICS */}
-              {(activeTab === "all" || activeTab === "metrics") && (
-                <section className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-stroke pb-2">
-                    <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-chalk flex items-center gap-2">
-                      <Activity className="w-3.5 h-3.5 text-signal" />
-                      <span>{t.modal.section04Title}</span>
-                    </h3>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="text-xs font-mono text-granite uppercase tracking-wider">
-                      {t.modal.checklistLabel}
-                    </div>
-                    <div className="grid grid-cols-1 gap-2 font-mono text-xs">
-                      {activeProject.features.map((feat, fIdx) => (
-                        <div
-                          key={fIdx}
-                          className="p-3 rounded-control bg-canvas/55 border border-stroke/80 flex items-start gap-2.5 text-stone"
-                        >
-                          <ShieldCheck className="w-4 h-4 text-signal flex-shrink-0 mt-0.5" />
-                          <span className="font-sans sm:font-mono leading-relaxed">
-                            {feat}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {activeProject.note && (
-                    <div className="p-4 rounded-panel bg-canvas/70 border border-stroke font-mono text-xs space-y-1">
-                      <div className="text-[10px] text-granite uppercase tracking-wider">
-                        {t.modal.notesLabel}
-                      </div>
-                      <p className="text-stone italic">{activeProject.note}</p>
-                    </div>
-                  )}
-                </section>
-              )}
-            </div>
-
-            {/* Dossier Footer Toolbar */}
-            <div className="px-5 sm:px-8 py-3.5 border-t border-stroke bg-canvas/70 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+            {/* Desktop Pinned Footer Toolbar */}
+            <div className="hidden sm:flex shrink-0 px-8 py-3.5 border-t border-stroke bg-canvas/70 flex-wrap items-center justify-between gap-3 font-mono text-xs">
               <div className="flex items-center gap-2 text-granite">
                 <span className="w-2 h-2 rounded-[2px] bg-signal" />
                 <span>{t.modal.footerEnd}</span>
@@ -580,6 +654,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   </a>
                 )}
                 <button
+                  type="button"
                   onClick={onClose}
                   className="px-3 py-1.5 rounded-control bg-stroke text-bone hover:bg-graphite transition-colors font-medium"
                 >

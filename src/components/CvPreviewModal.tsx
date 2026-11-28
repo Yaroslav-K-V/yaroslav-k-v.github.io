@@ -73,7 +73,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
       aria-labelledby="cv-modal-title"
       {...({ closedby: "any" } as React.HTMLAttributes<HTMLDialogElement>)}
       onClose={onClose}
-      className="m-auto w-[calc(100%-1.5rem)] max-w-4xl h-[88vh] rounded-panel bg-surface text-bone border border-stroke shadow-2xl p-0 backdrop:bg-canvas/80 backdrop:backdrop-blur-md open:flex open:flex-col overflow-hidden"
+      className="m-auto w-[calc(100%-1.5rem)] max-w-4xl h-[88dvh] rounded-panel bg-surface text-bone border border-stroke shadow-2xl p-0 backdrop:bg-canvas/80 backdrop:backdrop-blur-md open:flex open:flex-col overflow-hidden"
     >
       {/* Top Action Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-stroke bg-canvas/80">
@@ -100,7 +100,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
             type="button"
             onClick={handleCopyCvLink}
             data-umami-event="modal-copy-cv-link"
-            className="px-3 py-1.5 rounded-control border border-stroke bg-surface/80 hover:border-graphite text-xs font-mono text-stone hover:text-bone transition-colors"
+            className="inline-flex items-center justify-center px-3 py-1.5 [@media(pointer:coarse)]:min-h-[44px] rounded-control border border-stroke bg-surface/80 hover:border-graphite text-xs font-mono text-stone hover:text-bone transition-colors"
           >
             {linkCopied ? t.cvModal.linkCopied : t.cvModal.copyLink}
           </button>
@@ -109,7 +109,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             data-umami-event="modal-open-cv-tab"
-            className="px-3 py-1.5 rounded-control border border-stroke bg-surface/80 hover:border-graphite text-xs font-mono text-stone hover:text-bone transition-colors"
+            className="inline-flex items-center justify-center px-3 py-1.5 [@media(pointer:coarse)]:min-h-[44px] rounded-control border border-stroke bg-surface/80 hover:border-graphite text-xs font-mono text-stone hover:text-bone transition-colors"
           >
             {t.cvModal.openNewTab} ↗
           </a>
@@ -117,7 +117,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
             href={contactsData.resumeUrl}
             download="Yaroslav_Krupoder_CV.pdf"
             data-umami-event="modal-download-cv"
-            className="px-3.5 py-1.5 rounded-control bg-bone hover:bg-chalk text-canvas text-xs font-semibold transition-colors"
+            className="inline-flex items-center justify-center px-3.5 py-1.5 [@media(pointer:coarse)]:min-h-[44px] rounded-control bg-bone hover:bg-chalk text-canvas text-xs font-semibold transition-colors"
           >
             {t.cvModal.downloadPdf}
           </a>
@@ -125,10 +125,13 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
             <button
               type="submit"
               autoFocus
-              className="px-2.5 py-1.5 rounded-control border border-stroke bg-canvas hover:border-graphite font-mono text-xs text-stone hover:text-bone transition-colors"
+              className="inline-flex items-center justify-center px-2.5 py-1.5 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] rounded-control border border-stroke bg-canvas hover:border-graphite font-mono text-xs text-stone hover:text-bone transition-colors"
               aria-label={t.cvModal.close}
             >
-              [Esc]
+              <span className="hidden sm:inline">[Esc]</span>
+              <span className="sm:hidden" aria-hidden="true">
+                ✕
+              </span>
             </button>
           </form>
         </div>
