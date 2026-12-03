@@ -14,7 +14,6 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
-import { AgenticWorkflowDemo } from "../components/AgenticWorkflowDemo";
 
 interface Milestone {
   id: string;
@@ -430,10 +429,6 @@ export const AboutView: React.FC = () => {
         </div>
       </section>
 
-      {/* Interactive Agentic Workflow & Geometric Cyber-Artifacts Demo */}
-      <section data-assemble="4">
-        <AgenticWorkflowDemo />
-      </section>
 
       {/* Certifications */}
       <section data-assemble="5" className="space-y-6">
