@@ -21,6 +21,7 @@ export interface CertificationItem {
   title: string;
   date: string;
   detail: string;
+  credentialUrl?: string;
 }
 
 export const competencyMatrices: CompetencyMatrix[] = [
