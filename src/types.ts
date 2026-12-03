@@ -1,4 +1,5 @@
-export type ProjectCategory = "all" | "ai" | "fullstack" | "desktop";
+export type ProjectCategory =
+  "all" | "ai" | "fullstack" | "desktop" | "systems";
 
 export type ProjectBadge =
   "Live Service" | "Desktop App" | "Open Source" | "In Progress";

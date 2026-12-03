@@ -6,7 +6,7 @@ Personal portfolio and developer showcase for [yaroslav-k-v.github.io](https://y
 
 - **Framework**: React 19 + TypeScript
 - **Bundler & Dev Server**: Vite
-- **Styling**: Tailwind CSS (custom dark/light theme tokens)
+- **Styling**: Tailwind CSS (industrial dark theme tokens)
 - **Animations & Micro-interactions**: Framer Motion
 - **Icons**: Lucide React + custom SVG brand icons
 - **CI/CD**: GitHub Actions automated deployment to GitHub Pages
@@ -14,11 +14,14 @@ Personal portfolio and developer showcase for [yaroslav-k-v.github.io](https://y
 ## Project Structure
 
 ```text
-├── public/              # Static assets (robots.txt, sitemap.xml, 404.html redirect)
+├── public/              # Static assets (robots.txt, sitemap.xml, llms.txt, 404.html redirect)
 ├── scripts/             # Build utilities (copy-routes.js for clean static routes)
 ├── src/
+│   ├── __tests__/       # Automated test suites
 │   ├── components/      # Reusable UI components (Navbar, Footer, ProjectModal, Icons)
 │   ├── data/            # Structured data (projects, experience, skills, contacts)
+│   ├── i18n/            # Multi-language translations and locale context (EN, UA, BG)
+│   ├── utils/           # Routing, platform helpers, and profile summary utilities
 │   ├── views/           # Page views (HomeView, AboutView, ProjectsView, ContactsView)
 │   ├── App.tsx          # Client-side router & theme manager
 │   ├── main.tsx         # Application entry point

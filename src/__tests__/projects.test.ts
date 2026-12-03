@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { projects, getLocalizedProjects } from "../data/projects";
+import { getCertifications } from "../data/skills";
 import { Locale } from "../i18n/translations";
 
 describe("Projects data collection", () => {
@@ -118,6 +119,50 @@ describe("Projects data collection", () => {
         expect(project.dossier!.problemStatement.trim().length).toBeGreaterThan(
           0,
         );
+      });
+    });
+  });
+
+  it('tags hotspotguard and home-management (and not unitra) under "systems"', () => {
+    const hotspotguard = projects.find((p) => p.slug === "hotspotguard");
+    const homeManagement = projects.find((p) => p.slug === "home-management");
+    const unitra = projects.find((p) => p.slug === "unitra");
+
+    expect(hotspotguard?.categories).toContain("systems");
+    expect(homeManagement?.categories).toContain("systems");
+    expect(unitra?.categories).not.toContain("systems");
+  });
+
+  it("keeps meetbadi sole-developer framing consistent across en, ua, and bg locales", () => {
+    const locales: Locale[] = ["en", "ua", "bg"];
+    locales.forEach((locale) => {
+      const meetbadi = getLocalizedProjects(locale).find(
+        (p) => p.slug === "meetbadi",
+      );
+      expect(meetbadi).toBeDefined();
+
+      const combined = [
+        meetbadi!.subtitle,
+        meetbadi!.description,
+        meetbadi!.note ?? "",
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      expect(combined).not.toContain("not a solo project");
+      expect(combined).not.toContain("командний");
+      expect(combined).not.toContain("екипен");
+    });
+  });
+
+  it("provides 6 verified certifications with https credentialUrl for en, ua, and bg locales", () => {
+    const locales: Locale[] = ["en", "ua", "bg"];
+    locales.forEach((locale) => {
+      const certs = getCertifications(locale);
+      expect(certs).toHaveLength(6);
+      certs.forEach((cert) => {
+        expect(cert.credentialUrl).toBeDefined();
+        expect(cert.credentialUrl).toMatch(/^https:\/\//);
       });
     });
   });

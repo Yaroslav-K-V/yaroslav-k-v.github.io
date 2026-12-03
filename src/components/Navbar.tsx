@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { PageRoute } from "../types";
 import { contactsData } from "../data/contacts";
+import { formatVarnaTime, getShortcutLabel } from "../utils/platform";
 import {
   FileText,
   Menu,
@@ -43,10 +44,19 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [varnaClock, setVarnaClock] = useState(() => formatVarnaTime());
+  const shortcutLabel = useMemo(() => getShortcutLabel(), []);
   const langDropdownRef = useRef<HTMLDivElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const prevOpenRef = useRef(false);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setVarnaClock(formatVarnaTime());
+    }, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   useEffect(() => {
     if (!langOpen) return;
@@ -196,7 +206,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <div className="hidden 2xl:flex items-center gap-1.5 px-2 py-0.5 rounded-control border border-stroke text-[10px] font-mono text-granite shrink-0">
-            <span className="tracking-wide">Varna · UTC+2</span>
+            <span className="tracking-wide">
+              Varna · {varnaClock.time} {varnaClock.offset}
+            </span>
           </div>
         </div>
 
@@ -288,9 +300,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={onOpenCommandPalette}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-control border border-stroke bg-surface/80 hover:border-graphite hover:bg-stroke/40 text-stone hover:text-bone text-xs font-mono transition-all shrink-0"
               aria-label={t.nav.commandMenu}
-              title={`${t.nav.commandMenu} (⌘K)`}
+              title={`${t.nav.commandMenu} (${shortcutLabel})`}
             >
-              <span className="text-[11px] font-semibold text-bone">⌘K</span>
+              <span className="text-[11px] font-semibold text-bone">
+                {shortcutLabel}
+              </span>
             </button>
           )}
 

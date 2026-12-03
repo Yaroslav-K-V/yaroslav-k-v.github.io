@@ -31,7 +31,7 @@ export default {
       },
       fontFamily: {
         mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
-        sans: ['"Geist Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
       },
     },
   },

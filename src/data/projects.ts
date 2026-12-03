@@ -7,15 +7,15 @@ export const projects: Project[] = [
     slug: "meetbadi",
     title: "meetbadi.com",
     subtitle:
-      "Production meeting platform — full-stack internship contribution",
+      "Production meeting platform — sole full-stack developer (internship)",
     description:
-      "Live web platform I helped maintain and extend during my Grenergy internship: web app, Chrome extension, and Supabase backend.",
+      "Live web platform I developed and maintained as the sole developer during my Grenergy LLC Erasmus+ traineeship: web app, Chrome extension, and Supabase backend.",
     categories: ["fullstack", "ai"],
     badge: "Live Service",
     features: [
       "Updated web app layouts and features, fixed bugs, and kept existing pages and tools running.",
       "Worked across the stack: TypeScript/JavaScript frontend and Chrome extension, Supabase/PostgreSQL data views.",
-      "Helped connect third-party services (OpenRouter, Stripe, Resend) via REST APIs with authentication and error handling.",
+      "Connected third-party services (OpenRouter, Stripe, Resend) via REST APIs with authentication and error handling.",
       "Debugged data and integration issues reported by users; wrote docs for handover.",
     ],
     architecture: [
@@ -23,7 +23,7 @@ export const projects: Project[] = [
       "Backend & data: Supabase / PostgreSQL dashboards and tooling views",
       "Integrations: REST APIs (OpenRouter, Stripe, Resend)",
     ],
-    note: "Internship contribution at Grenergy LLC (Jun–Aug 2026) — not a solo project.",
+    note: "Erasmus+ Traineeship at Grenergy LLC (Jun–Aug 2026) — sole full-stack developer.",
     tech: [
       "TypeScript",
       "JavaScript",
@@ -392,7 +392,7 @@ export const projects: Project[] = [
     subtitle: "macOS Wi-Fi watchdog — built with AI agents (Swift)",
     description:
       "An exercise in agentic development: a macOS menu bar app that monitors internet reachability and reconnects Wi-Fi hotspots — specced and directed by me, implemented with AI coding agents.",
-    categories: ["desktop"],
+    categories: ["desktop", "systems"],
     badge: "Open Source",
     features: [
       "Built agentically: architecture and specs first, code via AI agents, everything reviewed and verified by me.",
@@ -501,7 +501,7 @@ export const projects: Project[] = [
     subtitle: "Smart Device API & Monitoring Dashboard — .NET 10",
     description:
       "Full-stack .NET 10 IoT / edge device management platform with a virtual device simulator, auto-discovery, SQLite persistence, Swagger REST API, and a real-time Blazor dashboard with rule-based workflows.",
-    categories: ["fullstack"],
+    categories: ["fullstack", "systems"],
     badge: "Open Source",
     features: [
       "Virtual smart device simulator (HomeManagementDeviceApi) exposing /info, /config, /command, /shutdown, and /restart endpoints with multi-instance launch profiles (Device1–Device4).",
@@ -619,13 +619,13 @@ const projectTranslations: Record<
   ua: {
     meetbadi: {
       subtitle:
-        "Продакшн-платформа для зустрічей — full-stack внесок під час стажування",
+        "Продакшн-платформа для зустрічей — єдиний full-stack розробник (стажування)",
       description:
-        "Жива веб-платформа, яку я допомагав підтримувати й розвивати під час стажування в Grenergy LLC: веб-застосунок, розширення Chrome та бекенд на Supabase.",
+        "Жива веб-платформа, яку я створював і підтримував як єдиний розробник під час стажування Erasmus+ у Grenergy LLC: веб-застосунок, розширення Chrome та бекенд на Supabase.",
       features: [
         "Оновлював верстку та функціональність веб-застосунку, виправляв баги та підтримував стабільну роботу сервісів.",
         "Працював на всіх рівнях стеку: фронтенд і розширення Chrome на TypeScript/JavaScript, подання даних у Supabase/PostgreSQL.",
-        "Допомагав інтегрувати сторонні сервіси (OpenRouter, Stripe, Resend) через REST API з автентифікацією та обробкою помилок.",
+        "Інтегрував сторонні сервіси (OpenRouter, Stripe, Resend) через REST API з автентифікацією та обробкою помилок.",
         "Налагоджував проблеми з даними та інтеграціями за зверненнями користувачів; писав технічну документацію для передачі справ.",
       ],
       architecture: [
@@ -633,7 +633,7 @@ const projectTranslations: Record<
         "Бекенд і дані: дашборди та службові подання Supabase / PostgreSQL",
         "Інтеграції: REST API (OpenRouter, Stripe, Resend)",
       ],
-      note: "Внесок під час стажування у Grenergy LLC (червень–серпень 2026) — командний продакшн-проєкт.",
+      note: "Стажування Erasmus+ у Grenergy LLC (червень–серпень 2026) — єдиний full-stack розробник.",
       dossier: {
         problemStatement:
           "Сучасні відеозустрічі та асинхронна командна робота генерують великі обсяги розмовних даних, які легко губляться. Командам потрібна цілісна платформа із захопленням контексту в браузері, надійною генерацією транскриптів та AI-нотаток, безпечним мульти-тенантним сховищем та прозорим білінгом.",
@@ -1155,13 +1155,13 @@ const projectTranslations: Record<
   bg: {
     meetbadi: {
       subtitle:
-        "Продуктова платформа за срещи — full-stack принос по време на стаж",
+        "Продуктова платформа за срещи — единствен full-stack разработчик (стаж)",
       description:
-        "Работеща уеб платформа, която помагах да се поддържа и развива по време на стажа ми в Grenergy LLC: уеб приложение, Chrome разширение и Supabase бекенд.",
+        "Работеща уеб платформа, която разработвах и поддържах като единствен разработчик по време на стажа ми по Erasmus+ в Grenergy LLC: уеб приложение, Chrome разширение и Supabase бекенд.",
       features: [
         "Обновявах дизайни и функционалности в уеб приложението, отстранявах бъгове и поддържах съществуващите страници и инструменти.",
         "Работих в целия стек: TypeScript/JavaScript фронтенд и Chrome разширение, както и изгледи за данни в Supabase/PostgreSQL.",
-        "Помогнах за свързването на външни услуги (OpenRouter, Stripe, Resend) чрез REST API с автентикация и обработка на грешки.",
+        "Интегрирах външни услуги (OpenRouter, Stripe, Resend) чрез REST API с автентикация и обработка на грешки.",
         "Отстранявах проблеми с данни и интеграции, докладвани от потребители; подготвих документация за предаване на проекта.",
       ],
       architecture: [
@@ -1169,7 +1169,7 @@ const projectTranslations: Record<
         "Бекенд и данни: табла и инструментални изгледи в Supabase / PostgreSQL",
         "Интеграции: REST API (OpenRouter, Stripe, Resend)",
       ],
-      note: "Принос по време на стаж в Grenergy LLC (юни–август 2026) — екипен проект.",
+      note: "Стаж по програма Erasmus+ в Grenergy LLC (юни–август 2026) — единствен full-stack разработчик.",
       dossier: {
         problemStatement:
           "Съвременните видео срещи и асинхронната екипна работа генерират голям обем разговорни данни, които лесно се губят. Екипите се нуждаят от цялостна платформа с улавяне на контекст в браузъра, надеждна транскрипция и AI бележки, сигурно мулти-тенант съхранение и автоматизирано таксуване.",

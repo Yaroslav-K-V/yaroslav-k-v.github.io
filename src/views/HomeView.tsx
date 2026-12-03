@@ -28,7 +28,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const { locale, t } = useLanguage();
   const localizedProjects = getLocalizedProjects(locale);
   const featuredProjects = localizedProjects.filter(
-    (p) => p.id === 1 || p.id === 2 || p.id === 5,
+    (p) => p.id === 1 || p.id === 5 || p.id === 6,
   );
 
   const directoryModules: DirectoryModule[] = [
@@ -46,7 +46,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       title: t.home.dirProjectsTitle,
       tag: t.home.dirProjectsTag,
       description: t.home.dirProjectsDesc,
-      meta: "Full-stack · Python · Swift · pandas",
+      meta: "Full-stack · .NET 10 · Swift · Python",
     },
     {
       index: "03",
@@ -246,9 +246,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       <div className="flex items-center justify-between text-[10px] text-granite border-b border-stroke/60 pb-2">
                         <span className="inline-flex items-center gap-1.5 text-stone font-semibold">
                           <Layers className="w-3 h-3 text-signal" />
-                          <span>AST · PYTEST ENGINE</span>
+                          <span>
+                            {project.categories.join(" · ").toUpperCase()}
+                          </span>
                         </span>
-                        <span className="text-metric">03 LAYERS</span>
+                        <span className="text-metric">
+                          {`${String((project.architecture ?? []).length).padStart(2, "0")} LAYERS`}
+                        </span>
                       </div>
                       <div className="space-y-1.5 my-auto">
                         {(project.architecture ?? [])

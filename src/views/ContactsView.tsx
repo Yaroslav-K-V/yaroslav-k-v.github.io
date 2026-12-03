@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { contactsData } from "../data/contacts";
+import { formatVarnaTime } from "../utils/platform";
 import {
   Mail,
   MapPin,
@@ -214,6 +215,14 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
   const { t } = useLanguage();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [varnaClock, setVarnaClock] = useState(() => formatVarnaTime());
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setVarnaClock(formatVarnaTime());
+    }, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const handleCopy = (key: string, value: string, label: string) => {
     navigator.clipboard
@@ -349,7 +358,8 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-granite" />
               <span className="text-sm font-semibold text-bone">
-                {t.contacts.infoLocationValue}
+                {t.contacts.infoLocationValue} · {varnaClock.time}{" "}
+                {varnaClock.offset}
               </span>
             </div>
             <span className="text-[11px] font-mono text-granite block">

@@ -287,6 +287,9 @@ export interface Translations {
     actionOpenTelegram: string;
     actionOpenGithub: string;
     actionOpenLinkedin: string;
+    actionCopyProfile: string;
+    actionCopyProfileSub: string;
+    actionProfileCopied: string;
     prefLanguage: string;
     noResults: string;
     footerHint: string;
@@ -303,6 +306,14 @@ export interface Translations {
     copyLink: string;
     linkCopied: string;
     close: string;
+    mobileSummaryNote: string;
+    sectionSummary: string;
+    sectionExperience: string;
+    sectionEducation: string;
+    sectionSkills: string;
+    sectionProjects: string;
+    sectionCertifications: string;
+    summaryBio: string;
   };
   workflow: {
     badge: string;
@@ -381,7 +392,7 @@ export const translations: Record<Locale, Translations> = {
       dirProjectsTag: "Work & code",
       dirProjectsTitle: "Projects",
       dirProjectsDesc:
-        "meetbadi internship work, Unitra test generator, HotspotGuard macOS utility, PyGlow editor, and data notebooks.",
+        "meetbadi production platform, Home Management (.NET 10 IoT), HotspotGuard macOS utility, PyGlow editor, and data notebooks.",
       dirContactsTag: "Get in touch",
       dirContactsTitle: "Contacts",
       dirContactsDesc:
@@ -467,16 +478,18 @@ export const translations: Record<Locale, Translations> = {
         projectsTrack: {
           indexTag: "Projects",
           role: "Independent Projects & Open Source",
-          organization: "Unitra · PyGlow · HotspotGuard · Data Science",
+          organization:
+            "Home Management · HotspotGuard · PyGlow · Data Science",
           location: "Varna, Bulgaria / Remote",
           program: "Project Track",
           period: "2025 – Present",
           statusText: "Ongoing",
           highlights: [
-            "Unitra — AI-powered desktop application that automatically generates Python unit tests from source code (AST analysis, LLM prompt construction, Flask + pywebview, pytest).",
-            "PyGlow — lightweight Python code editor built from scratch (Pygments highlighting, local LLM autocomplete, plugin-style architecture).",
+            "Home Management — full-stack .NET 10 IoT / edge device platform with virtual device simulator, local port discovery, SQLite + EF Core persistence, Swagger REST API, and Blazor Server workflow dashboard.",
+            "HotspotGuard — macOS Wi-Fi watchdog built as an agentic-development exercise (Swift, TCP reachability probing, CoreWLAN, 192 self-tests, CI).",
+            "PyGlow — lightweight Python code editor built from scratch (PySide6, Pygments highlighting, optional local LLM autocomplete, modular architecture).",
             "Applied Data Science — exploratory data analysis on real estate, retail, and student datasets with pandas, seaborn, and reproducible Jupyter Notebook reports.",
-            "HotspotGuard — macOS Wi-Fi watchdog built as an agentic-development exercise (Swift, self-tested, CI).",
+            "Unitra — Python desktop utility for AST-based pytest unit test generation (Flask + pywebview, LLM prompts).",
           ],
         },
       },
@@ -514,7 +527,7 @@ export const translations: Record<Locale, Translations> = {
       filterFullstack: "Full-stack",
       filterAi: "AI & Agents",
       filterDesktop: "Desktop Apps",
-      filterSystems: "Systems / Swift",
+      filterSystems: "Systems & IoT",
       viewDossier: "View Dossier",
       liveService: "Live Service",
       sourceCode: "Source Code",
@@ -574,7 +587,7 @@ export const translations: Record<Locale, Translations> = {
       infoRepliesValue: "Within a day",
       infoRepliesSub: "I check mail daily",
       infoLocationLabel: "Primary Location & Time",
-      infoLocationValue: "Varna, Bulgaria · UTC+2",
+      infoLocationValue: "Varna, Bulgaria",
       infoLocationSub: "Open to remote",
       infoAvailabilityLabel: "Current Availability",
       infoAvailabilityValue: "Open to Junior roles",
@@ -669,6 +682,9 @@ export const translations: Record<Locale, Translations> = {
       actionOpenTelegram: "Message on Telegram",
       actionOpenGithub: "Open GitHub Profile",
       actionOpenLinkedin: "Open LinkedIn Profile",
+      actionCopyProfile: "Copy Profile for AI / ATS",
+      actionCopyProfileSub: "Markdown summary matching /llms.txt",
+      actionProfileCopied: "Profile copied to clipboard!",
       prefLanguage: "Switch Language",
       noResults: "No matching commands or projects found.",
       footerHint: "↑↓ to navigate · ↵ to select · Esc to close",
@@ -685,6 +701,16 @@ export const translations: Record<Locale, Translations> = {
       copyLink: "Copy Link",
       linkCopied: "Copied!",
       close: "Close",
+      mobileSummaryNote:
+        "Mobile-friendly CV summary — use the buttons above to open or download the full 1-page PDF.",
+      sectionSummary: "Summary",
+      sectionExperience: "Experience",
+      sectionEducation: "Education",
+      sectionSkills: "Technical Skills",
+      sectionProjects: "Selected Projects",
+      sectionCertifications: "Certifications",
+      summaryBio:
+        "Software Engineering student with hands-on experience building AI applications, MCP connectors, and scalable backend integrations. Completed an Erasmus+ Traineeship developing a production AI platform using TypeScript, PostgreSQL/Supabase, and LLM APIs as the sole developer.",
     },
     workflow: {
       badge: "Engineering Workflow",
@@ -835,7 +861,7 @@ export const translations: Record<Locale, Translations> = {
       dirProjectsTag: "Роботи й код",
       dirProjectsTitle: "Проєкти",
       dirProjectsDesc:
-        "Стажування meetbadi, генератор тестів Unitra, macOS утиліта HotspotGuard, редактор PyGlow та дата-ноутбуки.",
+        "Продакшн-платформа meetbadi, Home Management (.NET 10 IoT), macOS утиліта HotspotGuard, редактор PyGlow та дата-ноутбуки.",
       dirContactsTag: "Зв’язок",
       dirContactsTitle: "Контакти",
       dirContactsDesc:
@@ -922,16 +948,18 @@ export const translations: Record<Locale, Translations> = {
         projectsTrack: {
           indexTag: "Проєкти",
           role: "Власні проєкти та Open Source",
-          organization: "Unitra · PyGlow · HotspotGuard · Data Science",
+          organization:
+            "Home Management · HotspotGuard · PyGlow · Data Science",
           location: "Варна, Болгарія / Remote",
           program: "Проєктний трек",
           period: "2025 – Дотепер",
           statusText: "Активно",
           highlights: [
-            "Unitra — десктопний застосунок із ШІ для автоматичної генерації модульних тестів Python із вихідного коду (AST-аналіз, конструювання промптів для LLM, Flask + pywebview, pytest).",
-            "PyGlow — легкий редактор коду Python, написаний з нуля (підсвічування Pygments, локальне LLM-автодоповнення, плагінна архітектура).",
+            "Home Management — full-stack .NET 10 платформа для IoT / edge-пристроїв із симулятором пристроїв, автовиявленням портів, SQLite + EF Core, Swagger REST API та дашбордом на Blazor Server.",
+            "HotspotGuard — утиліта меню-бару macOS для контролю Wi-Fi з'єднання, побудована за агентною методологією (Swift, TCP-перевірки, CoreWLAN, 192 тести, CI).",
+            "PyGlow — легкий редактор коду Python, написаний з нуля (PySide6, підсвічування Pygments, опціональне локальне LLM-автодоповнення, модульна архітектура).",
             "Applied Data Science — розвідувальний аналіз даних (EDA) нерухомості, ритейлу та успішності студентів із pandas, seaborn та відтворюваними звітами Jupyter Notebook.",
-            "HotspotGuard — утиліта меню-бару macOS для контролю Wi-Fi з'єднання, побудована за агентною методологією (Swift, 192 тести, CI).",
+            "Unitra — десктопний інструмент на Python для генерації тестів pytest на основі AST-аналізу (Flask + pywebview, LLM-промпти).",
           ],
         },
       },
@@ -969,7 +997,7 @@ export const translations: Record<Locale, Translations> = {
       filterFullstack: "Full-stack",
       filterAi: "AI та Агенти",
       filterDesktop: "Десктопні застосунки",
-      filterSystems: "Системні / Swift",
+      filterSystems: "Системи та IoT",
       viewDossier: "Відкрити досьє",
       liveService: "Живий сервіс",
       sourceCode: "Вихідний код",
@@ -1029,7 +1057,7 @@ export const translations: Record<Locale, Translations> = {
       infoRepliesValue: "Протягом дня",
       infoRepliesSub: "Перевіряю пошту щодня",
       infoLocationLabel: "Локація та Часовий пояс",
-      infoLocationValue: "Варна, Болгарія · UTC+2",
+      infoLocationValue: "Варна, Болгарія",
       infoLocationSub: "Відкритий до remote",
       infoAvailabilityLabel: "Поточна доступність",
       infoAvailabilityValue: "Відкритий до Junior ролей",
@@ -1128,6 +1156,9 @@ export const translations: Record<Locale, Translations> = {
       actionOpenTelegram: "Написати в Telegram",
       actionOpenGithub: "Відкрити профіль GitHub",
       actionOpenLinkedin: "Відкрити профіль LinkedIn",
+      actionCopyProfile: "Скопіювати профіль для AI / ATS",
+      actionCopyProfileSub: "Markdown-резюме у форматі /llms.txt",
+      actionProfileCopied: "Профіль скопійовано!",
       prefLanguage: "Змінити мову",
       noResults: "Команд або проєктів за цим запитом не знайдено.",
       footerHint: "↑↓ навігація · ↵ обрати · Esc закрити",
@@ -1144,6 +1175,16 @@ export const translations: Record<Locale, Translations> = {
       copyLink: "Скопіювати лінк",
       linkCopied: "Скопійовано!",
       close: "Закрити",
+      mobileSummaryNote:
+        "Адаптивний конспект резюме для мобільних — скористайтеся кнопками вище, щоб відкрити або завантажити повний PDF.",
+      sectionSummary: "Профіль",
+      sectionExperience: "Досвід",
+      sectionEducation: "Освіта",
+      sectionSkills: "Технічні навички",
+      sectionProjects: "Ключові проєкти",
+      sectionCertifications: "Сертифікації",
+      summaryBio:
+        "Студент програмної інженерії з практичним досвідом створення AI-застосунків, MCP-конекторів і масштабованих бекенд-інтеграцій. Пройшов стажування Erasmus+, розробляючи продакшн AI-платформу на TypeScript, PostgreSQL/Supabase та LLM API як єдиний розробник.",
     },
     workflow: {
       badge: "Інженерний процес",
@@ -1294,7 +1335,7 @@ export const translations: Record<Locale, Translations> = {
       dirProjectsTag: "Проекти и код",
       dirProjectsTitle: "Проекти",
       dirProjectsDesc:
-        "Стаж meetbadi, генератор на тестове Unitra, macOS помощна програма HotspotGuard, редактор PyGlow и анализи на данни.",
+        "Продуктова платформа meetbadi, Home Management (.NET 10 IoT), macOS помощна програма HotspotGuard, редактор PyGlow и анализи на данни.",
       dirContactsTag: "Връзка",
       dirContactsTitle: "Контакти",
       dirContactsDesc:
@@ -1380,16 +1421,18 @@ export const translations: Record<Locale, Translations> = {
         projectsTrack: {
           indexTag: "Проекти",
           role: "Самостоятелни проекти и Open Source",
-          organization: "Unitra · PyGlow · HotspotGuard · Data Science",
+          organization:
+            "Home Management · HotspotGuard · PyGlow · Data Science",
           location: "Варна, България / Дистанционно",
           program: "Проектен опит",
           period: "2025 – Настояще",
           statusText: "Активно",
           highlights: [
-            "Unitra — AI десктоп приложение за автоматично генериране на Python модулни тестове от изходен код (AST анализ, конструиране на промптове за LLM, Flask + pywebview, pytest).",
-            "PyGlow — лек редактор за Python код, създаден от нулата (Pygments оцветяване, локално LLM автодовършване, модулна архитектура).",
+            "Home Management — full-stack .NET 10 платформа за IoT / edge устройства със симулатор, автоматично откриване по портове, SQLite + EF Core, Swagger REST API и Blazor Server табло.",
+            "HotspotGuard — macOS Wi-Fi монитор в меню лентата, разработен като упражнение по агентно програмиране (Swift, TCP проверки, CoreWLAN, 192 теста, CI).",
+            "PyGlow — лек редактор за Python код, създаден от нулата (PySide6, Pygments оцветяване, опционално локално LLM автодовършване, модулна архитектура).",
             "Applied Data Science — проучвателен анализ на данни (EDA) за недвижими имоти, търговия на дребно и студенти с pandas, seaborn и възпроизводими Jupyter Notebook доклади.",
-            "HotspotGuard — macOS Wi-Fi монитор в меню лентата, разработен като упражнение по агентно програмиране (Swift, 192 теста, CI).",
+            "Unitra — десктоп инструмент на Python за генериране на pytest тестове чрез AST анализ (Flask + pywebview, LLM промптове).",
           ],
         },
       },
@@ -1427,7 +1470,7 @@ export const translations: Record<Locale, Translations> = {
       filterFullstack: "Full-stack",
       filterAi: "AI & Агенти",
       filterDesktop: "Десктоп приложения",
-      filterSystems: "Системни / Swift",
+      filterSystems: "Системи и IoT",
       viewDossier: "Преглед на досие",
       liveService: "Работеща услуга",
       sourceCode: "Изходен код",
@@ -1487,7 +1530,7 @@ export const translations: Record<Locale, Translations> = {
       infoRepliesValue: "В рамките на деня",
       infoRepliesSub: "Проверявам пощата си ежедневно",
       infoLocationLabel: "Локация и Часова зона",
-      infoLocationValue: "Варна, България · UTC+2",
+      infoLocationValue: "Варна, България",
       infoLocationSub: "Отворен за дистанционна работа",
       infoAvailabilityLabel: "Текуща наличност",
       infoAvailabilityValue: "Отворен за Junior позиции",
@@ -1585,6 +1628,9 @@ export const translations: Record<Locale, Translations> = {
       actionOpenTelegram: "Пиши в Telegram",
       actionOpenGithub: "Отвори GitHub профил",
       actionOpenLinkedin: "Отвори LinkedIn профил",
+      actionCopyProfile: "Копирай профил за AI / ATS",
+      actionCopyProfileSub: "Markdown резюме във формат /llms.txt",
+      actionProfileCopied: "Профилът е копиран!",
       prefLanguage: "Смяна на език",
       noResults: "Няма намерени команди или проекти.",
       footerHint: "↑↓ навигация · ↵ избор · Esc затваряне",
@@ -1601,6 +1647,16 @@ export const translations: Record<Locale, Translations> = {
       copyLink: "Копирай линк",
       linkCopied: "Копирано!",
       close: "Затвори",
+      mobileSummaryNote:
+        "Мобилно резюме — използвайте бутоните по-горе, за да отворите или изтеглите пълния PDF.",
+      sectionSummary: "Резюме",
+      sectionExperience: "Опит",
+      sectionEducation: "Образование",
+      sectionSkills: "Технически умения",
+      sectionProjects: "Избрани проекти",
+      sectionCertifications: "Сертификати",
+      summaryBio:
+        "Студент по софтуерно инженерство с практически опит в изграждането на AI приложения, MCP конектори и мащабируеми бекенд интеграции. Завърши стаж по програма Erasmus+, разработвайки продукционна AI платформа с TypeScript, PostgreSQL/Supabase и LLM API като единствен разработчик.",
     },
     workflow: {
       badge: "Инженерен процес",

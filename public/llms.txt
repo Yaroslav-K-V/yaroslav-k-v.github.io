@@ -1,0 +1,66 @@
+# Yaroslav Krupoder
+
+> Junior Web Developer (AI Automation) — Varna, Bulgaria (Open to remote / Junior / Internship roles)
+
+## Summary
+
+BSc Software Engineering student at Varna University of Management (Sep 2025 – Present). Completed an Erasmus+ Traineeship at Grenergy LLC (Jun 2026 – Aug 2026) developing and maintaining `meetbadi.com` as the sole developer across web application, Chrome MV3 extension, and Supabase/PostgreSQL backend. Daily user of Claude Code, Model Context Protocol (MCP), and agentic AI workflows.
+
+## Experience
+
+### AI Agent Developer Intern — Grenergy LLC (`meetbadi.com`)
+- **Program & Location**: Erasmus+ Traineeship · Istanbul (Jun 2026 – Aug 2026)
+- **Live Platform**: https://meetbadi.com
+- Completed an Erasmus+ Traineeship developing and maintaining a production AI platform spanning a web application, Chrome extension, and Supabase backend as the sole developer.
+- Architected an OAuth 2.1 authorization server in TypeScript for Model Context Protocol (MCP) connectors and external tool integrations.
+- Designed a multi-tenant PostgreSQL/Supabase database schema with granular Row-Level Security (RLS) policies.
+- Implemented end-to-end Stripe billing, customer entitlements, and transactional email via Resend.
+- Built lightweight API clients from scratch for OpenRouter (LLM routing) and payment gateways without external SDK dependencies.
+- Managed VPS infrastructure and automated CI/CD deployment pipelines.
+
+## Selected Projects
+
+- **meetbadi.com** (`Live Service`) — Production meeting platform spanning a React/TypeScript web app, Chrome MV3 extension, and Supabase/PostgreSQL RLS backend with OpenRouter, Stripe, and Resend integrations.
+  - Portfolio Dossier: https://yaroslav-k-v.github.io/projects/meetbadi/
+  - Live URL: https://meetbadi.com
+- **HotspotGuard** (`Open Source`) — macOS menu bar Wi-Fi watchdog built agentically in Swift/SwiftUI with CoreWLAN, Keychain integration, active TCP handshake probing, and 192 automated checks.
+  - Portfolio Dossier: https://yaroslav-k-v.github.io/projects/hotspotguard/
+  - GitHub: https://github.com/Yaroslav-K-V/hotspot-guard
+- **Home Management** (`Open Source`) — Full-stack .NET 10 IoT / edge device management platform with a virtual device simulator, local port-range auto-discovery, SQLite + EF Core persistence, Swagger REST API, and a real-time Blazor Server dashboard with rule-based workflows.
+  - Portfolio Dossier: https://yaroslav-k-v.github.io/projects/home-management/
+  - GitHub: https://github.com/Yaroslav-K-V/HomeManagementDeviceApi-main
+- **PyGlow** (`Open Source`) — Minimal Python code editor built with PySide6 (Qt), Pygments syntax highlighting, and optional local LLM inline autocomplete.
+  - Portfolio Dossier: https://yaroslav-k-v.github.io/projects/pyglow/
+  - GitHub: https://github.com/Yaroslav-K-V/PyGlow
+- **Applied Data Science** (`Open Source`) — Exploratory Data Analysis with Python, vectorized NumPy/pandas pipelines, and seaborn statistical visualizations across real estate, retail sales, and student performance datasets.
+  - Portfolio Dossier: https://yaroslav-k-v.github.io/projects/applied-data-science/
+  - GitHub: https://github.com/Yaroslav-K-V/applied-data-science
+- **Unitra** (`Open Source`) — AI-powered Python unit test generator desktop app using Python AST analysis, LLM prompt engineering for pytest generation, and pywebview + Flask.
+  - Portfolio Dossier: https://yaroslav-k-v.github.io/projects/unitra/
+  - GitHub: https://github.com/Yaroslav-K-V/Unitra
+
+## Technical Skills
+
+- **Frontend**: JavaScript, TypeScript, HTML/CSS, React (foundational), Chrome Extensions (MV3), Responsive Layouts
+- **Scripting & Backend**: Python, Flask, Node.js (foundational), REST APIs, pytest, Auth & Error Handling, OpenRouter, Stripe, Resend, C# / .NET 10 (Blazor Server, EF Core, SQLite)
+- **AI-Assisted Development & Hosting**: Claude Code (daily), Agentic Workflows, Model Context Protocol (MCP), Prompt Engineering, LLM Integration, RAG, Cursor (familiar), pandas, Git & GitHub, CI/CD, Linux/VPS, Supabase, PostgreSQL
+- **Spoken Languages**: Ukrainian (Native), English (B2, C1 Reading)
+
+## Verified Certifications
+
+1. **DataArt — IT Camp 2026: Build Your Edge** (Dec 2026): https://learn.dataart.com/certificates/28e98e7346174c3c97f82e4516572895
+2. **Vanderbilt University — AI Agents with Model Context Protocol Specialization** (Sep 2026): https://www.coursera.org/account/accomplishments/specialization/7GNJTGZNZJJU
+3. **Vanderbilt University — Generative AI Software Engineering Specialization** (Sep 2026): https://www.coursera.org/account/accomplishments/specialization/8XRRZ8TGWFKL
+4. **Sooezy Academy — Agentic AI Sooezy - Season 1** (Aug 2026): https://certificatessooezy.netlify.app/?cert=agentic-ai-sooezy-season-1-yaroslav-krupoder
+5. **IBM — Fundamentals of AI Agents Using RAG and LangChain** (Mar 2026): https://coursera.org/share/4e285049dcd69c20bcf53e98de7d78fd
+6. **IBM — Python for Data Science, AI & Development** (Feb 2026): https://www.credly.com/badges/a750bd49-bb10-419a-9fcf-d887a39b3c90/linked_in_profile
+
+## Public Contacts
+
+- **Email**: y.krupoder@gmail.com
+- **Portfolio**: https://yaroslav-k-v.github.io/
+- **CV (PDF)**: https://yaroslav-k-v.github.io/cv.pdf
+- **Book 15-min Intro Call**: https://calendar.app.google/VDUTS3bvEqBCY99Y6
+- **GitHub**: https://github.com/Yaroslav-K-V
+- **LinkedIn**: https://www.linkedin.com/in/yaroslav-krupoder-210057187
+- **Telegram**: https://t.me/yaroslav_krupoder

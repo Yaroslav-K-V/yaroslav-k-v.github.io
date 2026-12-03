@@ -79,6 +79,13 @@ function parseProjectFromLocation(): Project | null {
   return slug ? (getProjectBySlug(slug) ?? null) : null;
 }
 
+function getAssembleSessionKey(): string {
+  if (typeof window === "undefined") return "yk:assemble:played:v1:home";
+  const slug =
+    window.location.pathname.split("/").filter(Boolean).join("-") || "home";
+  return `yk:assemble:played:v1:${slug}`;
+}
+
 export const App: React.FC = () => {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(
     parseRouteFromLocation,
@@ -123,7 +130,7 @@ export const App: React.FC = () => {
       localStorage.setItem("yk:animations:enabled", next ? "1" : "0");
       // When turning animations back on, replay the assemble intro.
       if (next) {
-        sessionStorage.removeItem("yk:assemble:played:v1");
+        sessionStorage.removeItem(getAssembleSessionKey());
         setAssembleReplayKey((k) => k + 1);
       }
       return next;
@@ -198,9 +205,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     const handler = () => {
-      const slug =
-        window.location.pathname.split("/").filter(Boolean).join("-") || "home";
-      sessionStorage.removeItem(`yk:assemble:played:v1:${slug}`);
+      sessionStorage.removeItem(getAssembleSessionKey());
       setAssembleReplayKey((k) => k + 1);
     };
     window.addEventListener("yk:replay-assemble", handler);
@@ -268,10 +273,10 @@ export const App: React.FC = () => {
 
   // Enable live grid once assemble has completed (or when not on home).
   useEffect(() => {
-    if (sessionStorage.getItem("yk:assemble:played:v1") === "1") {
+    if (sessionStorage.getItem(getAssembleSessionKey()) === "1") {
       setAssembleDone(true);
     }
-  }, []);
+  }, [currentRoute]);
 
   useEffect(() => {
     if (currentRoute !== "welcome") {

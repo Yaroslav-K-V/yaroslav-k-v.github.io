@@ -99,11 +99,12 @@ export const AboutView: React.FC = () => {
       statusType: "ongoing",
       highlights: t.about.milestones.projectsTrack.highlights,
       techBadges: [
+        ".NET 10",
+        "C#",
+        "Blazor",
+        "Swift",
         "Python",
         "Flask",
-        "pywebview",
-        "PySide6",
-        "Pygments",
         "pytest",
         "pandas",
         "Jupyter Notebook",
@@ -429,7 +430,6 @@ export const AboutView: React.FC = () => {
         </div>
       </section>
 
-
       {/* Certifications */}
       <section data-assemble="5" className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-stroke">
@@ -450,7 +450,7 @@ export const AboutView: React.FC = () => {
           {certs.map((cert) => (
             <div
               key={cert.title}
-              className="glass-panel px-5 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1"
+              className={`glass-panel ${cert.credentialUrl ? "glass-panel-interactive " : ""}px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4`}
             >
               <div>
                 <span className="text-xs font-mono text-granite">
@@ -461,9 +461,22 @@ export const AboutView: React.FC = () => {
                   {cert.detail}
                 </p>
               </div>
-              <span className="text-xs font-mono text-granite shrink-0">
-                {cert.date}
-              </span>
+              <div className="flex flex-col sm:items-end shrink-0 gap-1">
+                <span className="text-xs font-mono text-granite">
+                  {cert.date}
+                </span>
+                {cert.credentialUrl && (
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-signal hover:text-bone transition-colors mt-1.5 sm:mt-0"
+                  >
+                    <span>{t.about.viewCredential}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>

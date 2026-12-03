@@ -155,6 +155,8 @@ export const certifications: CertificationItem[] = [
     date: "Sep 2026",
     detail:
       "Credential ID: 7GNJTGZNZJJU • Model Context Protocol (MCP), Agentic AI architectures, tool orchestration, and GenAI workflows",
+    credentialUrl:
+      "https://www.coursera.org/account/accomplishments/specialization/7GNJTGZNZJJU",
   },
   {
     provider: "Vanderbilt University",
@@ -162,6 +164,8 @@ export const certifications: CertificationItem[] = [
     date: "Sep 2026",
     detail:
       "Credential ID: 8XRRZ8TGWFKL • Software engineering with LLMs, prompt patterns, software architecture & design",
+    credentialUrl:
+      "https://www.coursera.org/account/accomplishments/specialization/8XRRZ8TGWFKL",
   },
   {
     provider: "Sooezy Academy",
@@ -169,6 +173,8 @@ export const certifications: CertificationItem[] = [
     date: "Aug 2026",
     detail:
       "Credential ID: SOOEZY-1E4FAF • Agentic AI development, autonomous coding workflows, Claude Code",
+    credentialUrl:
+      "https://certificatessooezy.netlify.app/?cert=agentic-ai-sooezy-season-1-yaroslav-krupoder",
   },
   {
     provider: "IBM",
@@ -176,6 +182,8 @@ export const certifications: CertificationItem[] = [
     date: "Mar 2026",
     detail:
       "RAG-based systems with LangChain, embeddings, vector stores, and multi-step reasoning agents",
+    credentialUrl:
+      "https://coursera.org/share/4e285049dcd69c20bcf53e98de7d78fd",
   },
   {
     provider: "IBM",
@@ -183,6 +191,8 @@ export const certifications: CertificationItem[] = [
     date: "Feb 2026",
     detail:
       "Data analysis and manipulation with pandas & NumPy; REST APIs, JSON data, and Python fundamentals",
+    credentialUrl:
+      "https://www.credly.com/badges/a750bd49-bb10-419a-9fcf-d887a39b3c90/linked_in_profile",
   },
 ];
 
@@ -326,6 +336,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Вер 2026",
       detail:
         "Credential ID: 7GNJTGZNZJJU • Model Context Protocol (MCP), архітектури AI-агентів, оркестрація інструментів та GenAI-воркфлоу",
+      credentialUrl:
+        "https://www.coursera.org/account/accomplishments/specialization/7GNJTGZNZJJU",
     },
     {
       provider: "Vanderbilt University",
@@ -333,6 +345,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Вер 2026",
       detail:
         "Credential ID: 8XRRZ8TGWFKL • Програмна інженерія з LLM, патерни промптів, архітектура та проєктування ПЗ",
+      credentialUrl:
+        "https://www.coursera.org/account/accomplishments/specialization/8XRRZ8TGWFKL",
     },
     {
       provider: "Sooezy Academy",
@@ -340,6 +354,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Сер 2026",
       detail:
         "Credential ID: SOOEZY-1E4FAF • Розробка агентних AI-систем, автономні воркфлоу кодування, Claude Code",
+      credentialUrl:
+        "https://certificatessooezy.netlify.app/?cert=agentic-ai-sooezy-season-1-yaroslav-krupoder",
     },
     {
       provider: "IBM",
@@ -347,6 +363,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Бер 2026",
       detail:
         "RAG-системи з LangChain, ембедінги, векторні сховища та багатокрокові агенти міркувань",
+      credentialUrl:
+        "https://coursera.org/share/4e285049dcd69c20bcf53e98de7d78fd",
     },
     {
       provider: "IBM",
@@ -354,6 +372,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Лют 2026",
       detail:
         "Аналіз і обробка даних у pandas та NumPy; робота з REST API, JSON та основи Python",
+      credentialUrl:
+        "https://www.credly.com/badges/a750bd49-bb10-419a-9fcf-d887a39b3c90/linked_in_profile",
     },
   ],
   bg: [
@@ -372,6 +392,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Сеп 2026",
       detail:
         "Credential ID: 7GNJTGZNZJJU • Model Context Protocol (MCP), агентни AI архитектури, оркестрация на инструменти и GenAI процеси",
+      credentialUrl:
+        "https://www.coursera.org/account/accomplishments/specialization/7GNJTGZNZJJU",
     },
     {
       provider: "Vanderbilt University",
@@ -379,6 +401,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Сеп 2026",
       detail:
         "Credential ID: 8XRRZ8TGWFKL • Софтуерно инженерство с LLM, промпт шаблони, софтуерна архитектура и дизайн",
+      credentialUrl:
+        "https://www.coursera.org/account/accomplishments/specialization/8XRRZ8TGWFKL",
     },
     {
       provider: "Sooezy Academy",
@@ -386,6 +410,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Авг 2026",
       detail:
         "Credential ID: SOOEZY-1E4FAF • Разработка на агентни AI системи, автономни процеси за програмиране, Claude Code",
+      credentialUrl:
+        "https://certificatessooezy.netlify.app/?cert=agentic-ai-sooezy-season-1-yaroslav-krupoder",
     },
     {
       provider: "IBM",
@@ -393,6 +419,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Мар 2026",
       detail:
         "RAG системи с LangChain, ембединги, векторни бази и многостъпкови агенти",
+      credentialUrl:
+        "https://coursera.org/share/4e285049dcd69c20bcf53e98de7d78fd",
     },
     {
       provider: "IBM",
@@ -400,6 +428,8 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
       date: "Фев 2026",
       detail:
         "Анализ и обработка на данни с pandas и NumPy; REST API, JSON данни и основи на Python",
+      credentialUrl:
+        "https://www.credly.com/badges/a750bd49-bb10-419a-9fcf-d887a39b3c90/linked_in_profile",
     },
   ],
 };

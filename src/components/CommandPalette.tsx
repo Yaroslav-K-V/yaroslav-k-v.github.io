@@ -4,6 +4,8 @@ import { contactsData } from "../data/contacts";
 import { getLocalizedProjects } from "../data/projects";
 import { useLanguage } from "../i18n/LanguageContext";
 import type { Locale } from "../i18n/translations";
+import { getShortcutLabel } from "../utils/platform";
+import { buildAiProfileSummary } from "../utils/profileSummary";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -38,9 +40,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const { locale, setLocale, t } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const isOpenRef = useRef(isOpen);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [profileCopied, setProfileCopied] = useState(false);
+  const shortcutLabel = useMemo(() => getShortcutLabel(), []);
 
   const localizedProjects = useMemo(
     () => getLocalizedProjects(locale),
@@ -49,6 +54,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   // Sync imperative <dialog> showModal() / close() with React state
   useEffect(() => {
+    isOpenRef.current = isOpen;
     const dialog = dialogRef.current;
     if (!dialog) return;
 
@@ -58,6 +64,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       }
       setQuery("");
       setActiveIndex(0);
+      setProfileCopied(false);
       requestAnimationFrame(() => {
         inputRef.current?.focus();
       });
@@ -113,7 +120,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         group: "actions",
         title: t.cmdPalette.actionDownloadCv,
         subtitle: t.cmdPalette.actionDownloadCvSub,
-        badge: "166 KB",
+        badge: "191 KB",
         keywords: "download cv resume pdf save завантажити изтегли",
         onSelect: () => {
           const link = document.createElement("a");
@@ -161,6 +168,44 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             setEmailCopied(false);
             onClose();
           }, 550);
+        },
+      },
+      {
+        id: "action-copy-profile",
+        group: "actions",
+        title: profileCopied
+          ? t.cmdPalette.actionProfileCopied
+          : t.cmdPalette.actionCopyProfile,
+        subtitle: t.cmdPalette.actionCopyProfileSub,
+        badge: profileCopied ? "✓" : "MD",
+        keywords:
+          "ai ats llms.txt markdown profile summary resume copy промпт профіль резюме",
+        onSelect: () => {
+          const summary = buildAiProfileSummary();
+          const fallbackCopy = () => {
+            const textarea = document.createElement("textarea");
+            textarea.value = summary;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              document.execCommand("copy");
+            } finally {
+              document.body.removeChild(textarea);
+            }
+          };
+
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(summary).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+          setProfileCopied(true);
+          window.setTimeout(() => {
+            setProfileCopied(false);
+            onClose();
+          }, 600);
         },
       },
       {
@@ -286,6 +331,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     onSelectProject,
     onOpenCvPreview,
     emailCopied,
+    profileCopied,
   ]);
 
   const filteredItems = useMemo(() => {
@@ -344,7 +390,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       ref={dialogRef}
       aria-label={t.nav.commandMenu}
       {...({ closedby: "any" } as React.HTMLAttributes<HTMLDialogElement>)}
-      onClose={onClose}
+      onClose={() => {
+        if (isOpenRef.current) {
+          onClose();
+        }
+      }}
       onKeyDown={handleKeyDown}
       className="m-auto mt-[6dvh] sm:mt-[10dvh] w-[calc(100%-1.5rem)] max-w-xl rounded-panel bg-surface text-bone border border-stroke shadow-2xl p-0 backdrop:bg-canvas/75 backdrop:backdrop-blur-md open:flex open:flex-col overflow-hidden"
     >
@@ -451,7 +501,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {/* Footer Hint */}
       <div className="px-4 py-2.5 border-t border-stroke bg-canvas/70 flex items-center justify-between text-[11px] font-mono text-granite">
         <span>{t.cmdPalette.footerHint}</span>
-        <span className="text-stone">⌘K</span>
+        <span className="text-stone">{shortcutLabel}</span>
       </div>
     </dialog>
   );

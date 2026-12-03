@@ -116,11 +116,6 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
     category: FilterCategory,
   ): boolean => {
     if (category === "all") return true;
-    if (category === "systems") {
-      return project.tech.some((techName) =>
-        ["pytest", "Flask", "pywebview"].includes(techName),
-      );
-    }
     return project.categories.includes(category as ProjectCategory);
   };
 
@@ -164,7 +159,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
   // Wide cards only on 'all' — filters always render a uniform grid with no holes.
   const isFlagship = (project: Project): boolean => {
     if (activeFilter !== "all") return false;
-    return project.id === 1 || project.id === 2 || project.id === 5;
+    return project.id === 1 || project.id === 5 || project.id === 6;
   };
 
   return (

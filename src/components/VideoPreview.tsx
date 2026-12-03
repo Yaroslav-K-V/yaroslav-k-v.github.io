@@ -40,6 +40,65 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
     }
   }, [tapped]);
 
+  useEffect(() => {
+    if (stillMode) return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (!("IntersectionObserver" in window)) {
+      if (!document.hidden) {
+        video.play().catch(() => {});
+      }
+      const handleVisibilityChange = () => {
+        if (document.hidden) {
+          video.pause();
+        } else {
+          video.play().catch(() => {});
+        }
+      };
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+      return () => {
+        document.removeEventListener(
+          "visibilitychange",
+          handleVisibilityChange,
+        );
+      };
+    }
+
+    let isIntersecting = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isIntersecting = entry.isIntersecting;
+        if (entry.isIntersecting && !document.hidden) {
+          video.play().catch(() => {});
+        } else if (!entry.isIntersecting) {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(video);
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        video.pause();
+      } else if (isIntersecting) {
+        video.play().catch(() => {});
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [stillMode, src]);
+
   const webmSource =
     webm ||
     (src.endsWith(".mp4") ? src.replace(/\.mp4$/i, ".webm") : undefined);
@@ -81,7 +140,7 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
       <video
         ref={videoRef}
         poster={poster}
-        autoPlay={!stillMode || tapped}
+        autoPlay={tapped}
         muted
         loop
         playsInline

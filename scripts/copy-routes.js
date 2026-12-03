@@ -14,7 +14,7 @@ const ROUTE_METADATA = {
     canonical: 'https://yaroslav-k-v.github.io/projects/',
     url: 'https://yaroslav-k-v.github.io/projects/',
     description:
-      'Portfolio of software projects by Yaroslav Krupoder: meetbadi, Unitra, HotspotGuard, PyGlow, and data science notebooks.',
+      'Portfolio of software projects by Yaroslav Krupoder: meetbadi, Home Management (.NET 10), HotspotGuard, PyGlow, Unitra, and data science notebooks.',
   },
   contacts: {
     title: 'Contacts — Yaroslav Krupoder',
