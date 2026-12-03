@@ -140,6 +140,15 @@ export const skillGroups: SkillGroup[] = [
 
 export const certifications: CertificationItem[] = [
   {
+    provider: "DataArt",
+    title: "IT Camp 2026: Build Your Edge",
+    date: "Dec 2026",
+    detail:
+      "Credential ID: 28e98e7346174c3c97f82e4516572895 • DataArt IT Camp 2026",
+    credentialUrl:
+      "https://learn.dataart.com/certificates/28e98e7346174c3c97f82e4516572895",
+  },
+  {
     provider: "Vanderbilt University",
     title: "AI Agents with Model Context Protocol Specialization",
     date: "Sep 2026",
@@ -302,6 +311,15 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
   en: certifications,
   ua: [
     {
+      provider: "DataArt",
+      title: "IT Camp 2026: Build Your Edge",
+      date: "Гру 2026",
+      detail:
+        "Credential ID: 28e98e7346174c3c97f82e4516572895 • DataArt IT Camp 2026",
+      credentialUrl:
+        "https://learn.dataart.com/certificates/28e98e7346174c3c97f82e4516572895",
+    },
+    {
       provider: "Vanderbilt University",
       title: "AI Agents with Model Context Protocol Specialization",
       date: "Вер 2026",
@@ -338,6 +356,15 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
     },
   ],
   bg: [
+    {
+      provider: "DataArt",
+      title: "IT Camp 2026: Build Your Edge",
+      date: "Дек 2026",
+      detail:
+        "Credential ID: 28e98e7346174c3c97f82e4516572895 • DataArt IT Camp 2026",
+      credentialUrl:
+        "https://learn.dataart.com/certificates/28e98e7346174c3c97f82e4516572895",
+    },
     {
       provider: "Vanderbilt University",
       title: "AI Agents with Model Context Protocol Specialization",
