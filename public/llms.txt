@@ -1,6 +1,6 @@
 # Yaroslav Krupoder
 
-> Junior Web Developer (AI Automation) — Varna, Bulgaria (Open to remote / Junior / Internship roles)
+> Junior Full-Stack & AI Automation Developer — Varna, Bulgaria (Open to remote / Junior / Internship roles; short-term relocation)
 
 ## Summary
 
@@ -41,9 +41,10 @@ BSc Software Engineering student at Varna University of Management (Sep 2025 –
 
 ## Technical Skills
 
-- **Frontend**: JavaScript, TypeScript, HTML/CSS, React (foundational), Chrome Extensions (MV3), Responsive Layouts
-- **Scripting & Backend**: Python, Flask, Node.js (foundational), REST APIs, pytest, Auth & Error Handling, OpenRouter, Stripe, Resend, C# / .NET 10 (Blazor Server, EF Core, SQLite)
-- **AI-Assisted Development & Hosting**: Claude Code (daily), Agentic Workflows, Model Context Protocol (MCP), Prompt Engineering, LLM Integration, RAG, Cursor (familiar), pandas, Git & GitHub, CI/CD, Linux/VPS, Supabase, PostgreSQL
+- **Programming Languages**: Python, TypeScript, SQL, C# / .NET, Blazor Pages, JavaScript, HTML/CSS
+- **AI & Agentic Systems**: Agentic AI Development, Model Context Protocol (MCP), Claude Code, LLM Integration, RAG, Prompt Engineering, LangChain, AST Analysis
+- **Full-Stack & Cloud**: React, PostgreSQL, Supabase, Row-Level Security (RLS), OAuth 2.1, REST APIs, Stripe Billing, Resend, VPS (Linux), Docker
+- **Tools & Practices**: Git, CI/CD, pytest, Jupyter Notebook, PyCharm, Visual Studio, Xcode, OOP, SDLC, Agile
 - **Spoken Languages**: Ukrainian (Native), English (B2, C1 Reading)
 
 ## Verified Certifications

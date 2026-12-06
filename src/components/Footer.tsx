@@ -46,14 +46,6 @@ export const Footer: React.FC = () => {
               <span>{t.footer.backToTop}</span>
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
-            <button
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("yk:replay-assemble"))
-              }
-              className="inline-flex items-center gap-1.5 hover:text-bone transition-colors"
-            >
-              <span>{t.footer.replayIntro}</span>
-            </button>
           </div>
         </div>
       </div>

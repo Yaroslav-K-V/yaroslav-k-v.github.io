@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { contactsData } from "../data/contacts";
 import { getLocalizedProjects } from "../data/projects";
-import { getCertifications, getCompetencyMatrices } from "../data/skills";
+import { getCertifications, getSkillGroups } from "../data/skills";
 import { useLanguage } from "../i18n/LanguageContext";
 import type { Project } from "../types";
+import { useModalScrollLock } from "../utils/modalScrollLock";
 
 interface CvPreviewModalProps {
   isOpen: boolean;
@@ -34,6 +35,8 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
   isOpenRef.current = isOpen;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+
+  useModalScrollLock(dialogRef, isOpen);
 
   // Detect mobile / coarse-pointer viewports to switch from iframe PDF to HTML CV summary
   useEffect(() => {
@@ -104,7 +107,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
     }
   };
 
-  const skillMatrices = useMemo(() => getCompetencyMatrices(locale), [locale]);
+  const skillMatrices = useMemo(() => getSkillGroups(locale), [locale]);
 
   const selectedProjects = useMemo(() => {
     const all = getLocalizedProjects(locale);
@@ -207,7 +210,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
       {isMobileView ? (
         <>
           {/* Mobile Scrollable HTML CV Summary */}
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-5 bg-canvas">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-none p-4 space-y-5 bg-canvas">
             {/* Notice Banner */}
             <div className="p-3 rounded-control border border-signal/30 bg-signal/10 text-xs text-bone leading-relaxed">
               {t.cvModal.mobileSummaryNote}
@@ -300,13 +303,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
               </h3>
               <div className="space-y-2.5">
                 {skillMatrices.map((group) => {
-                  const skills = Array.from(
-                    new Set([
-                      ...group.primarySkills,
-                      ...group.secondarySkills,
-                      ...group.frameworks,
-                    ]),
-                  );
+                  const skills = group.skills;
                   return (
                     <div
                       key={group.id}
@@ -315,9 +312,6 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-xs font-bold text-bone">
                           {group.title}
-                        </span>
-                        <span className="font-mono text-[10px] text-granite">
-                          {group.tag}
                         </span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">

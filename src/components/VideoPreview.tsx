@@ -10,8 +10,8 @@ interface VideoPreviewProps {
 }
 
 /**
- * Autoplays muted on desktop; on small screens shows the poster
- * with a tap-to-play overlay to save mobile data.
+ * Autoplays muted on desktop once near the viewport; on small screens or
+ * reduced-motion setups shows the poster with a tap-to-play overlay.
  * Supports both WebM (preferred, high compression) and MP4 fallback.
  */
 export const VideoPreview: React.FC<VideoPreviewProps> = ({
@@ -22,6 +22,8 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
   className = "w-full aspect-video max-h-80 object-contain bg-[#101010]",
 }) => {
   const [tapped, setTapped] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [stillMode] = useState<boolean>(
     () =>
@@ -30,18 +32,51 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
         window.matchMedia("(prefers-reduced-motion: reduce)").matches),
   );
 
+  const isVideo = Boolean(webm) || /\.(mp4|webm)(\?.*)?$/i.test(src);
+
   useEffect(() => {
     setTapped(false);
   }, [src]);
 
   useEffect(() => {
-    if (tapped && videoRef.current) {
-      videoRef.current.play().catch(() => {});
+    if (!isVideo || stillMode || shouldLoad) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setShouldLoad(true);
+      return;
     }
-  }, [tapped]);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [isVideo, stillMode, shouldLoad]);
 
   useEffect(() => {
-    if (stillMode) return;
+    if (!isVideo) return;
+    if ((shouldLoad || tapped) && videoRef.current) {
+      videoRef.current.load();
+    }
+  }, [isVideo, shouldLoad, tapped, src]);
+
+  useEffect(() => {
+    if (isVideo && tapped && videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  }, [isVideo, tapped]);
+
+  useEffect(() => {
+    if (!isVideo || stillMode || !shouldLoad) return;
     const video = videoRef.current;
     if (!video) return;
 
@@ -97,7 +132,21 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
       observer.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [stillMode, src]);
+  }, [isVideo, stillMode, shouldLoad, src]);
+
+  if (!isVideo) {
+    return (
+      <div className="overflow-hidden rounded-[3px] border border-[#3d3a39]">
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className={className}
+        />
+      </div>
+    );
+  }
 
   const webmSource =
     webm ||
@@ -120,6 +169,7 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
               src={poster}
               alt={alt}
               loading="lazy"
+              decoding="async"
               className={`${className} h-full`}
             />
           ) : (
@@ -135,8 +185,13 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
     );
   }
 
+  const mountSources = shouldLoad || tapped;
+
   return (
-    <div className="overflow-hidden rounded-[3px] border border-[#3d3a39]">
+    <div
+      ref={containerRef}
+      className="overflow-hidden rounded-[3px] border border-[#3d3a39]"
+    >
       <video
         ref={videoRef}
         poster={poster}
@@ -144,12 +199,14 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload={mountSources ? "metadata" : "none"}
         controls={tapped}
         className={className}
       >
-        {webmSource && <source src={webmSource} type="video/webm" />}
-        <source src={src} type="video/mp4" />
+        {mountSources && webmSource && (
+          <source src={webmSource} type="video/webm" />
+        )}
+        {mountSources && <source src={src} type="video/mp4" />}
       </video>
     </div>
   );

@@ -15,7 +15,7 @@ export const RouteLoader: React.FC<RouteLoaderProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className="w-full min-h-[50vh] flex flex-col items-center justify-center p-6 text-center select-none"
+      className="w-full min-h-[85vh] flex flex-col items-center justify-center p-6 text-center select-none"
     >
       <div className="relative p-6 sm:p-8 rounded-[4px] border border-[#3d3a39] bg-[#1d1a18]/70 backdrop-blur-sm flex flex-col items-center gap-4 max-w-xs w-full shadow-2xl">
         {/* Technical registration marks */}
@@ -77,7 +77,7 @@ export const ModalLoader: React.FC = () => {
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase text-[#8a8380]">
           <span className="w-1.5 h-1.5 rounded-[1px] bg-[#ee6018] animate-pulse" />
-          <span>Loading dossier...</span>
+          <span>Loading...</span>
         </div>
       </div>
     </div>

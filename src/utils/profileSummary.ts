@@ -1,7 +1,7 @@
 import { contactsData } from "../data/contacts";
 import { experience } from "../data/experience";
 import { projects } from "../data/projects";
-import { certifications, competencyMatrices } from "../data/skills";
+import { certifications, skillGroups } from "../data/skills";
 
 const PORTFOLIO_BASE_URL = "https://yaroslav-k-v.github.io";
 
@@ -36,15 +36,8 @@ export function buildAiProfileSummary(): string {
     })
     .join("\n");
 
-  const skillsSection = competencyMatrices
-    .map((matrix) => {
-      const combined = [
-        ...matrix.primarySkills,
-        ...matrix.secondarySkills,
-        ...matrix.frameworks,
-      ];
-      return `- **${matrix.title}**: ${combined.join(", ")}`;
-    })
+  const skillsSection = skillGroups
+    .map((group) => `- **${group.title}**: ${group.skills.join(", ")}`)
     .join("\n");
 
   const certificationsSection = certifications
@@ -57,7 +50,7 @@ export function buildAiProfileSummary(): string {
   return [
     `# ${contactsData.name}`,
     ``,
-    `> Junior Web Developer (AI Automation) — ${contactsData.location} (Open to remote / Junior / Internship roles)`,
+    `> Junior Full-Stack & AI Automation Developer — ${contactsData.location} (Open to remote / Junior / Internship roles; short-term relocation)`,
     ``,
     `## Summary`,
     ``,

@@ -143,13 +143,18 @@
 }
 
 /* Native <dialog> modal scroll containment & backdrop styling */
+html:has(dialog:modal),
+html:has(dialog:modal) body {
+  overscroll-behavior-y: none;
+}
+
 dialog:modal {
-  overscroll-behavior: contain;
+  overscroll-behavior: none;
 }
 
 dialog::backdrop {
   overflow: hidden;
-  overscroll-behavior: contain;
+  overscroll-behavior: none;
   background-color: rgba(16, 16, 16, 0.78);
   backdrop-filter: blur(8px);
 }

@@ -4,15 +4,6 @@ export type ProjectCategory =
 export type ProjectBadge =
   "Live Service" | "Desktop App" | "Open Source" | "In Progress";
 
-export interface ProjectDossierData {
-  problemStatement: string;
-  scopeObjectives: string[];
-  keyDecisions: { title: string; reasoning: string }[];
-  stackMatrix: { category: string; items: string[] }[];
-  metrics: { label: string; value: string }[];
-  architectureLayers: { name: string; detail: string }[];
-}
-
 export interface Project {
   id: number;
   slug: string;
@@ -30,7 +21,6 @@ export interface Project {
   image?: string;
   video?: string;
   webm?: string;
-  dossier?: ProjectDossierData;
 }
 
 export interface ExperienceItem {

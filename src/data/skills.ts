@@ -1,20 +1,73 @@
 import type { Locale } from "../i18n/translations";
 
 export interface SkillGroup {
+  id: string;
   title: string;
   skills: string[];
 }
 
-export interface CompetencyMatrix {
-  id: string;
-  index: string;
-  title: string;
-  tag: string;
-  summary: string;
-  primarySkills: string[];
-  secondarySkills: string[];
-  frameworks: string[];
-}
+// Mirrors the "Technical Skills" section of public/cv.pdf.
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "languages",
+    title: "Programming Languages",
+    skills: [
+      "Python",
+      "TypeScript",
+      "SQL",
+      "C# / .NET",
+      "Blazor Pages",
+      "JavaScript",
+      "HTML/CSS",
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI & Agentic Systems",
+    skills: [
+      "Agentic AI Development",
+      "Model Context Protocol (MCP)",
+      "Claude Code",
+      "LLM Integration",
+      "RAG",
+      "Prompt Engineering",
+      "LangChain",
+      "AST Analysis",
+    ],
+  },
+  {
+    id: "fullstack",
+    title: "Full-Stack & Cloud",
+    skills: [
+      "React",
+      "PostgreSQL",
+      "Supabase",
+      "Row-Level Security (RLS)",
+      "OAuth 2.1",
+      "REST APIs",
+      "Stripe Billing",
+      "Resend",
+      "VPS (Linux)",
+      "Docker",
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tools & Practices",
+    skills: [
+      "Git",
+      "CI/CD",
+      "pytest",
+      "Jupyter Notebook",
+      "PyCharm",
+      "Visual Studio",
+      "Xcode",
+      "OOP",
+      "SDLC",
+      "Agile",
+    ],
+  },
+];
 
 export interface CertificationItem {
   provider: string;
@@ -23,121 +76,6 @@ export interface CertificationItem {
   detail: string;
   credentialUrl?: string;
 }
-
-export const competencyMatrices: CompetencyMatrix[] = [
-  {
-    id: "frontend",
-    index: "01",
-    title: "Frontend",
-    tag: "Web · client",
-    summary:
-      "Web interfaces, layouts, and browser tooling maintained in production.",
-    primarySkills: [
-      "JavaScript",
-      "TypeScript",
-      "HTML/CSS",
-      "React (foundational)",
-    ],
-    secondarySkills: ["Chrome Extensions", "Responsive Layouts", "Bug Fixing"],
-    frameworks: ["React", "Chrome Extension MV3", "REST-backed UIs"],
-  },
-  {
-    id: "backend",
-    index: "02",
-    title: "Scripting & Backend",
-    tag: "APIs & integrations",
-    summary: "Scripting, REST integrations, and data-backed tooling views.",
-    primarySkills: ["Python", "Flask", "REST APIs", "pytest"],
-    secondarySkills: [
-      "Node.js (foundational)",
-      "Third-party Integrations",
-      "Auth & Error Handling",
-    ],
-    frameworks: ["Flask", "Node.js", "OpenRouter", "Stripe", "Resend"],
-  },
-  {
-    id: "ai-workflow",
-    index: "03",
-    title: "AI-Assisted Development & Hosting",
-    tag: "Workflow & delivery",
-    summary:
-      "Daily agentic AI workflows plus version control and deployment basics.",
-    primarySkills: [
-      "Claude Code (daily)",
-      "Agentic Workflows",
-      "MCP",
-      "Prompt Engineering",
-    ],
-    secondarySkills: ["LLM Integration", "RAG", "Cursor (familiar)", "pandas"],
-    frameworks: [
-      "Git & GitHub (branches, PRs)",
-      "CI/CD",
-      "Linux/VPS",
-      "Supabase",
-      "PostgreSQL",
-    ],
-  },
-];
-
-export const skillGroups: SkillGroup[] = [
-  {
-    title: "Frontend",
-    skills: [
-      "JavaScript",
-      "TypeScript",
-      "HTML/CSS",
-      "React (foundational)",
-      "Chrome Extensions",
-    ],
-  },
-  {
-    title: "Scripting & Backend",
-    skills: [
-      "Python",
-      "Flask",
-      "Node.js (foundational)",
-      "REST APIs",
-      "Third-party integrations",
-      "pytest",
-    ],
-  },
-  {
-    title: "Data & Tooling",
-    skills: [
-      "PostgreSQL",
-      "Supabase",
-      "dashboards",
-      "pandas",
-      "Jupyter Notebook",
-    ],
-  },
-  {
-    title: "AI-Assisted Development (daily)",
-    skills: [
-      "Claude Code",
-      "Cursor (familiar)",
-      "Agentic workflows",
-      "MCP",
-      "LLM Integration",
-      "RAG",
-      "Prompt Engineering",
-    ],
-  },
-  {
-    title: "Workflow & Hosting",
-    skills: [
-      "Git",
-      "GitHub (branches, commits, pull requests)",
-      "CI/CD",
-      "Linux/VPS",
-      "deployment & hosting basics",
-    ],
-  },
-  {
-    title: "Spoken Languages",
-    skills: ["Ukrainian — Native", "English — B2 (C1 Reading)"],
-  },
-];
 
 export const certifications: CertificationItem[] = [
   {
@@ -195,128 +133,6 @@ export const certifications: CertificationItem[] = [
       "https://www.credly.com/badges/a750bd49-bb10-419a-9fcf-d887a39b3c90/linked_in_profile",
   },
 ];
-
-const competencyMatricesByLocale: Record<Locale, CompetencyMatrix[]> = {
-  en: competencyMatrices,
-  ua: [
-    {
-      id: "frontend",
-      index: "01",
-      title: "Frontend",
-      tag: "Веб · клієнт",
-      summary:
-        "Веб-інтерфейси, верстка та браузерні розширення з досвідом підтримки у продакшні.",
-      primarySkills: [
-        "JavaScript",
-        "TypeScript",
-        "HTML/CSS",
-        "React (базовий)",
-      ],
-      secondarySkills: [
-        "Розширення Chrome",
-        "Адаптивна верстка",
-        "Виправлення багів",
-      ],
-      frameworks: ["React", "Chrome Extension MV3", "REST UI"],
-    },
-    {
-      id: "backend",
-      index: "02",
-      title: "Скриптинг та Backend",
-      tag: "API та інтеграції",
-      summary:
-        "Автоматизація, інтеграції через REST API та дашборди поверх баз даних.",
-      primarySkills: ["Python", "Flask", "REST APIs", "pytest"],
-      secondarySkills: [
-        "Node.js (базовий)",
-        "Сторонні інтеграції",
-        "Автентифікація та обробка помилок",
-      ],
-      frameworks: ["Flask", "Node.js", "OpenRouter", "Stripe", "Resend"],
-    },
-    {
-      id: "ai-workflow",
-      index: "03",
-      title: "AI-розробка та Хостинг",
-      tag: "Процеси та деплой",
-      summary:
-        "Щоденні агентні AI-воркфлоу, контроль версій у Git та основи деплою.",
-      primarySkills: [
-        "Claude Code (щодня)",
-        "Agentic Workflows",
-        "MCP",
-        "Prompt Engineering",
-      ],
-      secondarySkills: ["Інтеграція LLM", "RAG", "Cursor", "pandas"],
-      frameworks: [
-        "Git & GitHub (гілки, PR)",
-        "CI/CD",
-        "Linux/VPS",
-        "Supabase",
-        "PostgreSQL",
-      ],
-    },
-  ],
-  bg: [
-    {
-      id: "frontend",
-      index: "01",
-      title: "Frontend",
-      tag: "Уеб · клиент",
-      summary:
-        "Уеб интерфейси, адаптивни дизайни и браузър разширения, поддържани в продукция.",
-      primarySkills: [
-        "JavaScript",
-        "TypeScript",
-        "HTML/CSS",
-        "React (основно ниво)",
-      ],
-      secondarySkills: [
-        "Chrome разширения",
-        "Адаптивен дизайн",
-        "Отстраняване на бъгове",
-      ],
-      frameworks: ["React", "Chrome Extension MV3", "REST интерфейси"],
-    },
-    {
-      id: "backend",
-      index: "02",
-      title: "Скриптиране и Backend",
-      tag: "API и интеграции",
-      summary:
-        "Скриптове за автоматизация, REST интеграции и изгледи за данни.",
-      primarySkills: ["Python", "Flask", "REST APIs", "pytest"],
-      secondarySkills: [
-        "Node.js (основно ниво)",
-        "Външни интеграции",
-        "Автентикация и обработка на грешки",
-      ],
-      frameworks: ["Flask", "Node.js", "OpenRouter", "Stripe", "Resend"],
-    },
-    {
-      id: "ai-workflow",
-      index: "03",
-      title: "AI-асистирана разработка и Хостинг",
-      tag: "Процеси и деплой",
-      summary:
-        "Ежедневни агентни AI работни процеси, контрол на версиите и основи на хостинга.",
-      primarySkills: [
-        "Claude Code (ежедневно)",
-        "Agentic Workflows",
-        "MCP",
-        "Prompt Engineering",
-      ],
-      secondarySkills: ["LLM интеграция", "RAG", "Cursor", "pandas"],
-      frameworks: [
-        "Git & GitHub (клонове, PR)",
-        "CI/CD",
-        "Linux/VPS",
-        "Supabase",
-        "PostgreSQL",
-      ],
-    },
-  ],
-};
 
 const certificationsByLocale: Record<Locale, CertificationItem[]> = {
   en: certifications,
@@ -434,8 +250,34 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
   ],
 };
 
-export function getCompetencyMatrices(locale: Locale): CompetencyMatrix[] {
-  return competencyMatricesByLocale[locale] || competencyMatrices;
+const skillGroupTitlesByLocale: Record<Locale, Record<string, string>> = {
+  en: {
+    languages: "Programming Languages",
+    ai: "AI & Agentic Systems",
+    fullstack: "Full-Stack & Cloud",
+    tools: "Tools & Practices",
+  },
+  ua: {
+    languages: "Мови та фреймворки",
+    ai: "AI та агентні системи",
+    fullstack: "Full-Stack та хмара",
+    tools: "Інструменти та практики",
+  },
+  bg: {
+    languages: "Езици и рамки",
+    ai: "AI и агентни системи",
+    fullstack: "Full-Stack и облак",
+    tools: "Инструменти и практики",
+  },
+};
+
+export function getSkillGroups(locale: Locale): SkillGroup[] {
+  const titles =
+    skillGroupTitlesByLocale[locale] || skillGroupTitlesByLocale.en;
+  return skillGroups.map((group) => ({
+    ...group,
+    title: titles[group.id] || group.title,
+  }));
 }
 
 export function getCertifications(locale: Locale): CertificationItem[] {

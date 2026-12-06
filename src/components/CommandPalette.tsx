@@ -6,6 +6,7 @@ import { useLanguage } from "../i18n/LanguageContext";
 import type { Locale } from "../i18n/translations";
 import { getShortcutLabel } from "../utils/platform";
 import { buildAiProfileSummary } from "../utils/profileSummary";
+import { useModalScrollLock } from "../utils/modalScrollLock";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -46,6 +47,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [emailCopied, setEmailCopied] = useState(false);
   const [profileCopied, setProfileCopied] = useState(false);
   const shortcutLabel = useMemo(() => getShortcutLabel(), []);
+
+  useModalScrollLock(dialogRef, isOpen);
 
   const localizedProjects = useMemo(
     () => getLocalizedProjects(locale),
@@ -434,7 +437,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       </div>
 
       {/* Results List */}
-      <div className="max-h-[60dvh] overflow-y-auto p-2 space-y-3">
+      <div className="max-h-[60dvh] overflow-y-auto overscroll-none p-2 space-y-3">
         {filteredItems.length === 0 ? (
           <div className="py-10 text-center text-sm text-granite font-mono">
             {t.cmdPalette.noResults}

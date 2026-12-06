@@ -185,10 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header
-      data-assemble="0"
-      className="sticky top-0 z-40 w-full backdrop-blur-xl bg-canvas/80 border-b border-stroke transition-colors"
-    >
+    <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-canvas/80 border-b border-stroke transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Monogram & Live Status */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -240,11 +237,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => setLangOpen((prev) => !prev)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-control border border-stroke bg-surface/80 hover:bg-stroke text-stone hover:text-bone text-xs font-mono transition-all shrink-0"
-              aria-label="Select language"
               aria-expanded={langOpen}
               aria-haspopup="listbox"
             >
-              <Globe className="w-3.5 h-3.5 text-signal" />
+              <Globe className="w-3.5 h-3.5 text-signal" aria-hidden="true" />
+              <span className="sr-only">Select language: </span>
               <span className="font-semibold uppercase tracking-wider">
                 {locale}
               </span>
@@ -299,9 +296,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onOpenCommandPalette}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-control border border-stroke bg-surface/80 hover:border-graphite hover:bg-stroke/40 text-stone hover:text-bone text-xs font-mono transition-all shrink-0"
-              aria-label={t.nav.commandMenu}
               title={`${t.nav.commandMenu} (${shortcutLabel})`}
             >
+              <span className="sr-only">{t.nav.commandMenu}: </span>
               <span className="text-[11px] font-semibold text-bone">
                 {shortcutLabel}
               </span>
@@ -331,7 +328,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             data-umami-event="copy-email"
             className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-control border border-stroke text-stone hover:text-bone hover:border-signal/50 hover:bg-signal/10 transition-all shrink-0 whitespace-nowrap"
             title={`Copy email (${contactsData.email})`}
-            aria-label="Copy email address"
           >
             {copiedEmail ? (
               <>

@@ -171,7 +171,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       className="space-y-10"
     >
       {/* Header Section */}
-      <section data-assemble="1" className="space-y-4 pt-2">
+      <section className="space-y-4 pt-2">
         {/* System Registry Eyebrow */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stroke pb-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-control border border-signal/25 bg-signal/10 text-[11px] font-mono text-signal">
@@ -232,10 +232,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
 
       {/* Project Grid */}
       {filteredProjects.length === 0 ? (
-        <div
-          data-assemble="2"
-          className="glass-panel p-12 text-center space-y-3"
-        >
+        <div className="glass-panel p-12 text-center space-y-3">
           <p className="text-base font-semibold text-bone">
             {t.projects.emptyTitle}
           </p>
@@ -250,10 +247,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           </button>
         </div>
       ) : (
-        <div
-          data-assemble="2"
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => {
               const isFeatured = isFlagship(project);

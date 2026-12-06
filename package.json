@@ -10,7 +10,8 @@
     "test": "vitest run",
     "lint": "tsc --noEmit && eslint scripts src",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\""
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "type": "module",
   "bugs": {

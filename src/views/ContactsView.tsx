@@ -313,7 +313,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
       className="space-y-14"
     >
       {/* Dossier Header */}
-      <section data-assemble="1" className="space-y-6">
+      <section className="space-y-6">
         <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-control border border-signal/25 bg-signal/10 text-[11px] font-mono text-signal">
             <span className="h-1.5 w-1.5 rounded-[2px] bg-signal" />
@@ -385,10 +385,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
       </section>
 
       {/* High-Visibility Resume Download Trigger Section */}
-      <section
-        data-assemble="2"
-        className="glass-panel relative overflow-hidden p-6 sm:p-8 space-y-5"
-      >
+      <section className="glass-panel relative overflow-hidden p-6 sm:p-8 space-y-5">
         <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-signal/45 to-transparent" />
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -468,10 +465,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
 
       {/* 15-Minute Direct Scheduling Call */}
       {contactsData.bookingUrl && (
-        <section
-          data-assemble="3"
-          className="glass-panel p-6 sm:p-7 border border-signal/30 bg-signal/5 space-y-4"
-        >
+        <section className="glass-panel p-6 sm:p-7 border border-signal/30 bg-signal/5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
@@ -505,7 +499,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
       )}
 
       {contactsData.formspreeId && (
-        <section data-assemble="4" className="glass-panel p-6 sm:p-7 space-y-5">
+        <section className="glass-panel p-6 sm:p-7 space-y-5">
           <div>
             <span className="text-xs font-mono text-granite uppercase tracking-widest block mb-1">
               {t.contacts.noEmailApp}
@@ -519,7 +513,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
       )}
 
       {/* Channel Cards Grid */}
-      <section data-assemble="5" className="space-y-6">
+      <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-stroke">
           <div>
             <h2 className="text-2xl font-bold tracking-[-0.025em] text-bone">

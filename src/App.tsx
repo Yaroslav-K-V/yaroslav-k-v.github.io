@@ -4,19 +4,26 @@ import { projects } from "./data/projects";
 import { parseRoute, parseProjectSlug, getProjectBySlug } from "./utils/routes";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
-import { AssembleIntro } from "./components/AssembleIntro";
 import { LiveGrid } from "./components/LiveGrid";
 import { RouteLoader, ModalLoader } from "./components/RouteLoader";
-import { CommandPalette } from "./components/CommandPalette";
-import { CvPreviewModal } from "./components/CvPreviewModal";
+import HomeView from "./views/HomeView";
 import { AnimatePresence } from "framer-motion";
 
-// Code-split page views and modal to optimize initial bundle size
-const HomeView = lazy(() => import("./views/HomeView"));
+// Code-split secondary page views and modals to optimize initial bundle size
 const AboutView = lazy(() => import("./views/AboutView"));
 const ProjectsView = lazy(() => import("./views/ProjectsView"));
 const ContactsView = lazy(() => import("./views/ContactsView"));
 const ProjectModal = lazy(() => import("./components/ProjectModal"));
+const CommandPalette = lazy(() =>
+  import("./components/CommandPalette").then((m) => ({
+    default: m.CommandPalette,
+  })),
+);
+const CvPreviewModal = lazy(() =>
+  import("./components/CvPreviewModal").then((m) => ({
+    default: m.CvPreviewModal,
+  })),
+);
 
 function parseRouteFromLocation(): PageRoute {
   if (typeof window === "undefined") return "welcome";
@@ -79,13 +86,6 @@ function parseProjectFromLocation(): Project | null {
   return slug ? (getProjectBySlug(slug) ?? null) : null;
 }
 
-function getAssembleSessionKey(): string {
-  if (typeof window === "undefined") return "yk:assemble:played:v1:home";
-  const slug =
-    window.location.pathname.split("/").filter(Boolean).join("-") || "home";
-  return `yk:assemble:played:v1:${slug}`;
-}
-
 export const App: React.FC = () => {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(
     parseRouteFromLocation,
@@ -97,7 +97,6 @@ export const App: React.FC = () => {
     }
     return null;
   });
-  const [assembleDone, setAssembleDone] = useState(false);
   const [animationsEnabled, setAnimationsEnabled] = useState(() => {
     if (typeof window === "undefined") return true;
     const userPref = localStorage.getItem("yk:animations:user");
@@ -122,17 +121,11 @@ export const App: React.FC = () => {
     if (nav.connection && nav.connection.saveData) return false;
     return true;
   });
-  const [assembleReplayKey, setAssembleReplayKey] = useState(0);
   const toggleAnimations = useCallback(() => {
     setAnimationsEnabled((prev) => {
       const next = !prev;
       localStorage.setItem("yk:animations:user", "1");
       localStorage.setItem("yk:animations:enabled", next ? "1" : "0");
-      // When turning animations back on, replay the assemble intro.
-      if (next) {
-        sessionStorage.removeItem(getAssembleSessionKey());
-        setAssembleReplayKey((k) => k + 1);
-      }
       return next;
     });
   }, []);
@@ -144,13 +137,26 @@ export const App: React.FC = () => {
     return false;
   });
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [paletteLoaded, setPaletteLoaded] = useState(false);
   const [cvPreviewOpen, setCvPreviewOpen] = useState(false);
+  const [cvModalLoaded, setCvModalLoaded] = useState(false);
+
+  const openCommandPalette = useCallback(() => {
+    setPaletteLoaded(true);
+    setCommandPaletteOpen(true);
+  }, []);
+
+  const openCvPreview = useCallback(() => {
+    setCvModalLoaded(true);
+    setCvPreviewOpen(true);
+  }, []);
 
   // Global ⌘K / Ctrl+K shortcut for Command Palette
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setPaletteLoaded(true);
         setCommandPaletteOpen((prev) => !prev);
       }
     };
@@ -199,17 +205,6 @@ export const App: React.FC = () => {
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
-  const handleAssembleComplete = useCallback(() => setAssembleDone(true), []);
-
-  useEffect(() => {
-    const handler = () => {
-      sessionStorage.removeItem(getAssembleSessionKey());
-      setAssembleReplayKey((k) => k + 1);
-    };
-    window.addEventListener("yk:replay-assemble", handler);
-    return () => window.removeEventListener("yk:replay-assemble", handler);
   }, []);
 
   const navigateTo = (route: PageRoute) => {
@@ -271,19 +266,6 @@ export const App: React.FC = () => {
     }
   }, [selectedProject]);
 
-  // Enable live grid once assemble has completed (or when not on home).
-  useEffect(() => {
-    if (sessionStorage.getItem(getAssembleSessionKey()) === "1") {
-      setAssembleDone(true);
-    }
-  }, [currentRoute]);
-
-  useEffect(() => {
-    if (currentRoute !== "welcome") {
-      setAssembleDone(true);
-    }
-  }, [currentRoute]);
-
   // Per-route document titles (including active project dossier).
   useEffect(() => {
     if (selectedProject) {
@@ -291,7 +273,8 @@ export const App: React.FC = () => {
       return;
     }
     const titles: Record<PageRoute, string> = {
-      welcome: "Yaroslav Krupoder — Junior Web Developer",
+      welcome:
+        "Yaroslav Krupoder — Junior Full-Stack & AI Automation Developer",
       about: "About — Yaroslav Krupoder",
       projects: "Projects — Yaroslav Krupoder",
       contacts: "Contacts — Yaroslav Krupoder",
@@ -302,7 +285,6 @@ export const App: React.FC = () => {
   // Prefetch remaining views on idle so subsequent clicks transition instantly
   useEffect(() => {
     const prefetchRoutes = () => {
-      import("./views/HomeView");
       import("./views/AboutView");
       import("./views/ProjectsView");
       import("./views/ContactsView");
@@ -336,14 +318,14 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#101010] text-[#eeeeee] tech-grid transition-colors">
-      <LiveGrid enabled={assembleDone && animationsEnabled} />
+      <LiveGrid enabled={animationsEnabled} />
       <Navbar
         currentRoute={currentRoute}
         onNavigate={navigateTo}
         animationsEnabled={animationsEnabled}
         onToggleAnimations={toggleAnimations}
-        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-        onOpenCvPreview={() => setCvPreviewOpen(true)}
+        onOpenCommandPalette={openCommandPalette}
+        onOpenCvPreview={openCvPreview}
       />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16">
@@ -365,10 +347,7 @@ export const App: React.FC = () => {
               />
             )}
             {currentRoute === "contacts" && (
-              <ContactsView
-                key="contacts"
-                onOpenCvPreview={() => setCvPreviewOpen(true)}
-              />
+              <ContactsView key="contacts" onOpenCvPreview={openCvPreview} />
             )}
           </AnimatePresence>
         </Suspense>
@@ -376,32 +355,34 @@ export const App: React.FC = () => {
 
       <Footer />
 
-      <AssembleIntro
-        key={`${assembleReplayKey}-${currentRoute}`}
-        enabled={animationsEnabled}
-        onComplete={handleAssembleComplete}
-      />
-
       {modalLoaded && (
         <Suspense fallback={<ModalLoader />}>
           <ProjectModal project={selectedProject} onClose={handleCloseModal} />
         </Suspense>
       )}
 
-      <CommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-        onNavigate={navigateTo}
-        onSelectProject={handleSelectProject}
-        onOpenCvPreview={() => setCvPreviewOpen(true)}
-        animationsEnabled={animationsEnabled}
-        onToggleAnimations={toggleAnimations}
-      />
+      {paletteLoaded && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            isOpen={commandPaletteOpen}
+            onClose={() => setCommandPaletteOpen(false)}
+            onNavigate={navigateTo}
+            onSelectProject={handleSelectProject}
+            onOpenCvPreview={openCvPreview}
+            animationsEnabled={animationsEnabled}
+            onToggleAnimations={toggleAnimations}
+          />
+        </Suspense>
+      )}
 
-      <CvPreviewModal
-        isOpen={cvPreviewOpen}
-        onClose={() => setCvPreviewOpen(false)}
-      />
+      {cvModalLoaded && (
+        <Suspense fallback={null}>
+          <CvPreviewModal
+            isOpen={cvPreviewOpen}
+            onClose={() => setCvPreviewOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };
