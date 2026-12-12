@@ -42,9 +42,21 @@ npm run dev
 # Typecheck and build for production
 npm run build
 
+# Install Chromium and run browser, keyboard, mobile, and accessibility tests
+npx playwright install chromium-headless-shell
+npm run test:e2e
+
 # Preview production build locally
 npm run preview
 ```
+
+The browser tests check all three locales, WCAG-tagged axe rules, keyboard
+navigation, dialog scrolling, and phone-sized viewports. Contact form tests
+intercept requests and simulate success, server errors, and loss of connection;
+they never send a real message or verify actual delivery. Automated accessibility
+checks do not replace testing with assistive technology or a physical phone.
+Product and technology names (such as GitHub, TypeScript, React, AI, and API)
+remain in their original form across translations.
 
 ## Deployment
 

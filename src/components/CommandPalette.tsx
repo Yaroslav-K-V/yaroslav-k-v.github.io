@@ -277,7 +277,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         group: "navigation",
         title: item.label,
         subtitle: item.sub,
-        badge: "Go",
+        badge: t.cmdPalette.navigateBadge,
         keywords: `navigate page ${item.label} ${item.route}`,
         onSelect: () => {
           onClose();
@@ -312,8 +312,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       id: "pref-animations",
       group: "preferences",
       title: animationsEnabled ? t.nav.animationsOn : t.nav.animationsOff,
-      subtitle: "Toggle UI motion & background canvas",
-      badge: animationsEnabled ? "ON" : "OFF",
+      subtitle: t.cmdPalette.prefAnimationsSub,
+      badge: animationsEnabled
+        ? t.cmdPalette.enabledBadge
+        : t.cmdPalette.disabledBadge,
       keywords: "animations motion toggle ефекти анімації",
       onSelect: () => {
         onToggleAnimations();
@@ -485,7 +487,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                         <span
                           className={`shrink-0 px-2 py-0.5 rounded-control font-mono text-[11px] border ${
                             isSelected
-                              ? "bg-signal/15 text-signal border-signal/35"
+                              ? "bg-signal/15 text-bone border-signal/35"
                               : "bg-canvas/70 text-granite border-stroke"
                           }`}
                         >

@@ -12,6 +12,10 @@ export interface Translations {
     animationsOn: string;
     animationsOff: string;
     commandMenu: string;
+    selectLanguage: string;
+    languages: string;
+    switchLanguage: string;
+    toggleMenu: string;
   };
   home: {
     roleTitle: string;
@@ -75,6 +79,14 @@ export interface Translations {
     emptyTitle: string;
     emptySubtitle: string;
     showAllBtn: string;
+    visitService: string;
+    viewRepository: string;
+    screenshot: string;
+    demo: string;
+    playDemo: string;
+    modularArchitecture: string;
+    separationOfConcerns: string;
+    verified: string;
   };
   modal: {
     openService: string;
@@ -100,6 +112,8 @@ export interface Translations {
     previewCv: string;
     downloadCv: string;
     copyLink: string;
+    copyResumeLink: string;
+    resumeLink: string;
     linkCopied: string;
     scheduleTitle: string;
     scheduleTag: string;
@@ -162,6 +176,12 @@ export interface Translations {
   footer: {
     rights: string;
     backToTop: string;
+    githubProfile: string;
+    linkedinProfile: string;
+  };
+  loading: {
+    view: string;
+    modal: string;
   };
   cmdPalette: {
     placeholder: string;
@@ -184,6 +204,10 @@ export interface Translations {
     actionCopyProfileSub: string;
     actionProfileCopied: string;
     prefLanguage: string;
+    prefAnimationsSub: string;
+    navigateBadge: string;
+    enabledBadge: string;
+    disabledBadge: string;
     noResults: string;
     footerHint: string;
   };
@@ -223,6 +247,10 @@ export const translations: Record<Locale, Translations> = {
       animationsOn: "Animations: On",
       animationsOff: "Animations: Off",
       commandMenu: "Command Menu",
+      selectLanguage: "Select language:",
+      languages: "Languages",
+      switchLanguage: "Switch language to",
+      toggleMenu: "Toggle menu",
     },
     home: {
       roleTitle: "Junior Full-Stack & AI Automation Developer",
@@ -245,15 +273,14 @@ export const translations: Record<Locale, Translations> = {
         grenergy: {
           role: "AI Agent Developer Intern",
           organization: "Grenergy LLC",
-          location: "Istanbul",
+          location: "Istanbul, Türkiye",
           program: "Erasmus+ Traineeship",
           period: "Jun 2026 – Aug 2026",
           highlights: [
-            "Completed an Erasmus+ Traineeship developing and maintaining a production AI platform spanning a web application, Chrome extension, and Supabase backend as the sole developer.",
-            "Architected an OAuth 2.1 authorization server in TypeScript for Model Context Protocol (MCP) connectors and external tool integrations.",
-            "Designed a multi-tenant PostgreSQL/Supabase database schema with granular Row-Level Security (RLS) policies.",
-            "Implemented end-to-end Stripe billing, customer entitlements, and transactional email via Resend.",
-            "Built lightweight API clients from scratch for OpenRouter (LLM routing) and payment gateways without external SDK dependencies.",
+            "Worked on MeetBadi, a live AI meeting assistant with a web app, Chrome extension, and Supabase backend, using AI-assisted development.",
+            "Added voice activity detection to MeetBadi's Chrome extension so it could detect speech before sending audio for transcription.",
+            "Added a release check that blocks builds when the Chrome extension requests new permissions.",
+            "Designed a PostgreSQL/Supabase database schema.",
             "Managed VPS infrastructure and automated CI/CD deployment pipelines.",
           ],
         },
@@ -297,6 +324,14 @@ export const translations: Record<Locale, Translations> = {
       emptyTitle: "Nothing here yet",
       emptySubtitle: "No projects in this category — try another filter.",
       showAllBtn: "Show all",
+      visitService: "Visit live service",
+      viewRepository: "View GitHub repository",
+      screenshot: "Screenshot:",
+      demo: "Demo:",
+      playDemo: "Play demo:",
+      modularArchitecture: "Modular Component Architecture",
+      separationOfConcerns: "Strict Separation of Concerns",
+      verified: "VERIFIED",
     },
     modal: {
       openService: "Open Live Service",
@@ -324,6 +359,8 @@ export const translations: Record<Locale, Translations> = {
       previewCv: "Preview CV",
       downloadCv: "Download CV",
       copyLink: "Copy Link",
+      copyResumeLink: "Copy direct link to resume",
+      resumeLink: "Resume link",
       linkCopied: "Link Copied!",
       scheduleTitle: "Schedule a 15-Minute Intro Chat",
       scheduleTag: "DIRECT CALENDAR",
@@ -389,7 +426,10 @@ export const translations: Record<Locale, Translations> = {
     footer: {
       rights: "All rights reserved",
       backToTop: "Back to top",
+      githubProfile: "GitHub profile",
+      linkedinProfile: "LinkedIn profile",
     },
+    loading: { view: "Loading view", modal: "Loading..." },
     cmdPalette: {
       placeholder: "Type a command or search projects, CV, contacts…",
       groupActions: "Quick Actions",
@@ -411,6 +451,10 @@ export const translations: Record<Locale, Translations> = {
       actionCopyProfileSub: "Markdown summary matching /llms.txt",
       actionProfileCopied: "Profile copied to clipboard!",
       prefLanguage: "Switch Language",
+      prefAnimationsSub: "Toggle UI motion & background canvas",
+      navigateBadge: "Go",
+      enabledBadge: "ON",
+      disabledBadge: "OFF",
       noResults: "No matching commands or projects found.",
       footerHint: "↑↓ to navigate · ↵ to select · Esc to close",
     },
@@ -450,6 +494,10 @@ export const translations: Record<Locale, Translations> = {
       animationsOn: "Анімації: Увімкнено",
       animationsOff: "Анімації: Вимкнено",
       commandMenu: "Командне меню",
+      selectLanguage: "Вибрати мову:",
+      languages: "Мови",
+      switchLanguage: "Змінити мову на",
+      toggleMenu: "Перемкнути меню",
     },
     home: {
       roleTitle: "Junior Full-Stack & AI Automation Developer",
@@ -465,23 +513,23 @@ export const translations: Record<Locale, Translations> = {
       viewCredential: "Перевірити сертифікат",
       infoLocationLabel: "Локація",
       infoLocationValue: "Варна, Болгарія",
-      infoLocationSub: "Відкритий до remote та короткострокової релокації",
+      infoLocationSub:
+        "Відкритий до дистанційної роботи та короткострокового переїзду",
       spokenLanguagesLabel: "Мови спілкування: ",
       spokenLanguagesValue:
-        "Українська — Рідна · Англійська — B2 (C1 читання тех. документації)",
+        "Українська — рідна · Англійська — B2 (читання технічної документації — C1)",
       milestones: {
         grenergy: {
           role: "AI Agent Developer Intern",
           organization: "Grenergy LLC",
-          location: "Стамбул",
+          location: "Стамбул, Туреччина",
           program: "Стажування Erasmus+",
           period: "Чер 2026 – Сер 2026",
           highlights: [
-            "Пройшов стажування за програмою Erasmus+: як єдиний розробник створював і підтримував продакшн AI-платформу, що охоплює веб-застосунок, розширення Chrome та бекенд на Supabase.",
-            "Спроєктував сервер авторизації OAuth 2.1 на TypeScript для конекторів Model Context Protocol (MCP) та інтеграцій із зовнішніми інструментами.",
-            "Розробив мультитенантну схему PostgreSQL/Supabase з детальними політиками Row-Level Security (RLS).",
-            "Реалізував наскрізний білінг Stripe, керування правами клієнтів і транзакційні листи через Resend.",
-            "З нуля написав легкі API-клієнти для OpenRouter (маршрутизація LLM) і платіжних шлюзів без зовнішніх SDK.",
+            "Працював над MeetBadi — live AI-асистентом для зустрічей із веб-застосунком, розширенням Chrome та бекендом на Supabase, використовуючи AI-assisted development.",
+            "Додав voice activity detection (VAD) у розширення Chrome для MeetBadi, щоб визначати мовлення перед надсиланням аудіо на транскрипцію.",
+            "Додав release check, який блокує збірку, якщо розширення Chrome запитує нові дозволи.",
+            "Спроєктував схему бази даних PostgreSQL/Supabase.",
             "Керував VPS-інфраструктурою та автоматизованими CI/CD-пайплайнами розгортання.",
           ],
         },
@@ -491,7 +539,7 @@ export const translations: Record<Locale, Translations> = {
           location: "Варна, Болгарія",
           period: "Вер 2025 – Дотепер",
           highlights: [
-            "Профільні дисципліни: Об'єктно-орієнтоване програмування, Структури даних та алгоритми, Проєктування ПЗ, SDLC, Agile.",
+            "Профільні дисципліни: об’єктно-орієнтоване програмування, структури даних та алгоритми, проєктування ПЗ, SDLC, Agile.",
           ],
         },
       },
@@ -504,7 +552,7 @@ export const translations: Record<Locale, Translations> = {
       projectsCount: "проєктів",
       filterAll: "Усі проєкти",
       filterFullstack: "Full-stack",
-      filterAi: "AI та Агенти",
+      filterAi: "AI та агенти",
       filterDesktop: "Десктопні застосунки",
       filterSystems: "Системи та IoT",
       viewDossier: "Детальніше",
@@ -513,7 +561,7 @@ export const translations: Record<Locale, Translations> = {
       featuredMarker: "КЛЮЧОВИЙ ПРОЄКТ",
       statusLive: "Наживо",
       statusInProgress: "У розробці",
-      statusOpenSource: "Open source",
+      statusOpenSource: "Відкритий код",
       highlightsLabel: "Ключове",
       stackOverviewLabel: "Технології та архітектура",
       layersSuffix: "рівні",
@@ -525,6 +573,14 @@ export const translations: Record<Locale, Translations> = {
       emptyTitle: "У цій категорії порожньо",
       emptySubtitle: "Немає проєктів за цим фільтром — спробуйте інший.",
       showAllBtn: "Показати всі",
+      visitService: "Відвідати сайт проєкту",
+      viewRepository: "Переглянути репозиторій GitHub",
+      screenshot: "Знімок екрана:",
+      demo: "Демо:",
+      playDemo: "Відтворити демо:",
+      modularArchitecture: "Модульна компонентна архітектура",
+      separationOfConcerns: "Чіткий розподіл відповідальності",
+      verified: "ПЕРЕВІРЕНО",
     },
     modal: {
       openService: "Відкрити живий сервіс",
@@ -536,23 +592,26 @@ export const translations: Record<Locale, Translations> = {
       title: "Зв’язатися зі мною",
       subtitle:
         "Прямі канали зв’язку, запис на дзвінок або швидке повідомлення через форму.",
-      statusAvailable: "Відкритий до стажувань та Junior позицій",
+      statusAvailable: "Відкритий до стажувань і позицій рівня Junior",
       infoRepliesLabel: "Час відповіді",
       infoRepliesValue: "Протягом дня",
       infoRepliesSub: "Перевіряю пошту щодня",
-      infoLocationLabel: "Локація та Часовий пояс",
+      infoLocationLabel: "Локація та часовий пояс",
       infoLocationValue: "Варна, Болгарія",
-      infoLocationSub: "Відкритий до remote та короткострокової релокації",
+      infoLocationSub:
+        "Відкритий до дистанційної роботи та короткострокового переїзду",
       infoAvailabilityLabel: "Поточна доступність",
-      infoAvailabilityValue: "Відкритий до Junior ролей",
-      infoAvailabilitySub: "Full-time / Part-time / Remote",
+      infoAvailabilityValue: "Відкритий до позицій рівня Junior",
+      infoAvailabilitySub: "Повна / часткова зайнятість / дистанційно",
       cvTitle: "Curriculum Vitae",
       cvDesc:
         "Моє резюме: освіта, досвід у Grenergy LLC, навички, проєкти та контакти.",
       previewCv: "Переглянути CV",
       downloadCv: "Завантажити CV",
-      copyLink: "Скопіювати лінк",
-      linkCopied: "Лінк скопійовано!",
+      copyLink: "Скопіювати посилання",
+      copyResumeLink: "Скопіювати пряме посилання на резюме",
+      resumeLink: "Посилання на резюме",
+      linkCopied: "Посилання скопійовано!",
       scheduleTitle: "Запланувати 15-хвилинний дзвінок",
       scheduleTag: "ОНЛАЙН КАЛЕНДАР",
       scheduleDesc:
@@ -577,7 +636,7 @@ export const translations: Record<Locale, Translations> = {
       formErrCheckFields:
         "Перевірте заповнення полів форми та спробуйте ще раз.",
       formErrBlocked:
-        "Відправлення тимчасово недоступне — напишіть, будь ласка, на email.",
+        "Надсилання тимчасово недоступне — напишіть, будь ласка, на email.",
       formErrGeneric: "Не вдалося надіслати — спробуйте за хвилину.",
       formErrNoConnection:
         "Немає з’єднання — перевірте інтернет і спробуйте ще раз.",
@@ -591,7 +650,7 @@ export const translations: Record<Locale, Translations> = {
           title: "Email",
           status: "Відповідь протягом дня",
           description:
-            "Найкращий спосіб зв’язатися — щодо вакансій, стажувань або запитань по проєктах.",
+            "Найкращий спосіб зв’язатися щодо вакансій, стажувань або запитань про проєкти.",
           actionLabel: "Написати",
         },
         telegram: {
@@ -612,7 +671,7 @@ export const translations: Record<Locale, Translations> = {
         github: {
           indexTag: "Код",
           title: "GitHub",
-          status: "Open source",
+          status: "Відкритий код",
           description: "Мій код — проєкти, коміти та відкриті репозиторії.",
           actionLabel: "Відкрити",
         },
@@ -621,7 +680,10 @@ export const translations: Record<Locale, Translations> = {
     footer: {
       rights: "Усі права захищено",
       backToTop: "Нагору",
+      githubProfile: "Профіль GitHub",
+      linkedinProfile: "Профіль LinkedIn",
     },
+    loading: { view: "Завантаження сторінки", modal: "Завантаження..." },
     cmdPalette: {
       placeholder: "Введіть команду або шукайте проєкти, CV, контакти…",
       groupActions: "Швидкі дії",
@@ -629,12 +691,12 @@ export const translations: Record<Locale, Translations> = {
       groupNavigation: "Навігація",
       groupPreferences: "Налаштування",
       actionPreviewCv: "Переглянути CV (Quick Look)",
-      actionPreviewCvSub: "Відкрити 1-сторінкове PDF прямо на сайті",
+      actionPreviewCvSub: "Відкрити односторінковий PDF прямо на сайті",
       actionDownloadCv: "Завантажити CV (PDF)",
       actionDownloadCvSub: "Зберегти файл Yaroslav_Krupoder_CV.pdf",
       actionBookCall: "Записатися на 15-хв дзвінок",
       actionBookCallSub: "Обрати слот у Google Meet / Zoom",
-      actionCopyEmail: "Скопіювати Email адресу",
+      actionCopyEmail: "Скопіювати адресу електронної пошти",
       actionEmailCopied: "Скопійовано в буфер!",
       actionOpenTelegram: "Написати в Telegram",
       actionOpenGithub: "Відкрити профіль GitHub",
@@ -643,23 +705,27 @@ export const translations: Record<Locale, Translations> = {
       actionCopyProfileSub: "Markdown-резюме у форматі /llms.txt",
       actionProfileCopied: "Профіль скопійовано!",
       prefLanguage: "Змінити мову",
+      prefAnimationsSub: "Перемкнути анімації інтерфейсу та фон",
+      navigateBadge: "Перейти",
+      enabledBadge: "УВІМК.",
+      disabledBadge: "ВИМК.",
       noResults: "Команд або проєктів за цим запитом не знайдено.",
       footerHint: "↑↓ навігація · ↵ обрати · Esc закрити",
     },
     cvModal: {
       eyebrow: "CURRICULUM VITAE · ШВИДКИЙ ПЕРЕГЛЯД",
       title: "Ярослав Круподер — Резюме",
-      updatedBadge: "Оновлено Жовт 2026 · 1 стор.",
+      updatedBadge: "Оновлено: жовтень 2026 · 1 стор.",
       summaryEducation: "BSc Software Engineering · VUM (2025–дотепер)",
       summaryExperience: "AI Agent Developer Intern · Grenergy LLC (2026)",
       summaryStack: "Python · TypeScript · React · C# / .NET · Supabase",
       openNewTab: "У новій вкладці",
       downloadPdf: "Завантажити PDF",
-      copyLink: "Скопіювати лінк",
+      copyLink: "Скопіювати посилання",
       linkCopied: "Скопійовано!",
       close: "Закрити",
       mobileSummaryNote:
-        "Адаптивний конспект резюме для мобільних — скористайтеся кнопками вище, щоб відкрити або завантажити повний PDF.",
+        "Короткий виклад резюме для мобільних пристроїв — скористайтеся кнопками вище, щоб відкрити або завантажити повний PDF.",
       sectionSummary: "Профіль",
       sectionExperience: "Досвід",
       sectionEducation: "Освіта",
@@ -677,11 +743,15 @@ export const translations: Record<Locale, Translations> = {
       projects: "Проекти",
       contacts: "Контакти",
       resume: "CV",
-      copyEmail: "Копирай Email",
+      copyEmail: "Копирайте имейл адреса",
       emailCopied: "Копирано!",
       animationsOn: "Анимации: Вкл",
       animationsOff: "Анимации: Изкл",
       commandMenu: "Командно меню",
+      selectLanguage: "Избор на език:",
+      languages: "Езици",
+      switchLanguage: "Смяна на езика на",
+      toggleMenu: "Превключване на менюто",
     },
     home: {
       roleTitle: "Junior Full-Stack & AI Automation Developer",
@@ -694,26 +764,25 @@ export const translations: Record<Locale, Translations> = {
     },
     about: {
       badge: "За мен",
-      viewCredential: "Провери сертификат",
+      viewCredential: "Проверете сертификата",
       infoLocationLabel: "Локация",
       infoLocationValue: "Варна, България",
       infoLocationSub:
         "Отворен за дистанционна работа и краткосрочна релокация",
       spokenLanguagesLabel: "Говорими езици: ",
-      spokenLanguagesValue: "Украински — Роден · Английски — B2 (C1 четене)",
+      spokenLanguagesValue: "Украински — роден · Английски — B2 (C1 четене)",
       milestones: {
         grenergy: {
           role: "AI Agent Developer Intern",
           organization: "Grenergy LLC",
-          location: "Истанбул",
+          location: "Истанбул, Турция",
           program: "Стаж Erasmus+",
           period: "Юни 2026 – Авг 2026",
           highlights: [
-            "Преминах стаж по програма Erasmus+: като единствен разработчик създавах и поддържах продукционна AI платформа, обхващаща уеб приложение, Chrome разширение и Supabase бекенд.",
-            "Проектирах OAuth 2.1 сървър за авторизация на TypeScript за конектори Model Context Protocol (MCP) и интеграции с външни инструменти.",
-            "Разработих мултитенантна PostgreSQL/Supabase схема с детайлни политики Row-Level Security (RLS).",
-            "Реализирах цялостно Stripe таксуване, права на клиентите и транзакционни имейли чрез Resend.",
-            "Изградих от нулата леки API клиенти за OpenRouter (маршрутизиране на LLM) и платежни шлюзове без външни SDK.",
+            "Работих по MeetBadi — live AI асистент за срещи с уеб приложение, Chrome разширение и Supabase бекенд, използвайки AI-assisted development.",
+            "Добавих voice activity detection (VAD) в Chrome разширението на MeetBadi, за да разпознава реч преди изпращане на аудио за транскрипция.",
+            "Добавих release check, който блокира компилацията, когато Chrome разширението изисква нови разрешения.",
+            "Проектирах схема на база данни PostgreSQL/Supabase.",
             "Управлявах VPS инфраструктура и автоматизирани CI/CD процеси за разгръщане.",
           ],
         },
@@ -723,7 +792,7 @@ export const translations: Record<Locale, Translations> = {
           location: "Варна, България",
           period: "Сеп 2025 – Настояще",
           highlights: [
-            "Основни дисциплини: Обектно-ориентирано програмиране, Структури от данни и алгоритми, Софтуерен дизайн, SDLC, Agile.",
+            "Основни дисциплини: обектно-ориентирано програмиране, структури от данни и алгоритми, софтуерен дизайн, SDLC, Agile.",
           ],
         },
       },
@@ -736,7 +805,7 @@ export const translations: Record<Locale, Translations> = {
       projectsCount: "проекта",
       filterAll: "Всички проекти",
       filterFullstack: "Full-stack",
-      filterAi: "AI & Агенти",
+      filterAi: "AI и агенти",
       filterDesktop: "Десктоп приложения",
       filterSystems: "Системи и IoT",
       viewDossier: "Детайли",
@@ -745,7 +814,7 @@ export const translations: Record<Locale, Translations> = {
       featuredMarker: "ОСНОВЕН ПРОЕКТ",
       statusLive: "Активно",
       statusInProgress: "В процес",
-      statusOpenSource: "Open source",
+      statusOpenSource: "Отворен код",
       highlightsLabel: "Акценти",
       stackOverviewLabel: "Технологии и архитектура",
       layersSuffix: "слоя",
@@ -756,12 +825,20 @@ export const translations: Record<Locale, Translations> = {
       detailsBtn: "Детайли",
       emptyTitle: "Няма проекти в тази категория",
       emptySubtitle: "Опитайте друг филтър от менюто по-горе.",
-      showAllBtn: "Покажи всички",
+      showAllBtn: "Покажете всички",
+      visitService: "Посетете сайта на проекта",
+      viewRepository: "Преглед на GitHub хранилището",
+      screenshot: "Екранна снимка:",
+      demo: "Демо:",
+      playDemo: "Пуснете демото:",
+      modularArchitecture: "Модулна компонентна архитектура",
+      separationOfConcerns: "Ясно разделение на отговорностите",
+      verified: "ПРОВЕРЕНО",
     },
     modal: {
-      openService: "Отвори услугата",
+      openService: "Отворете услугата",
       openGithub: "Преглед в GitHub",
-      close: "Затвори (Esc)",
+      close: "Затворете (Esc)",
     },
     contacts: {
       badge: "Контакти",
@@ -772,25 +849,27 @@ export const translations: Record<Locale, Translations> = {
       infoRepliesLabel: "Време за отговор",
       infoRepliesValue: "В рамките на деня",
       infoRepliesSub: "Проверявам пощата си ежедневно",
-      infoLocationLabel: "Локация и Часова зона",
+      infoLocationLabel: "Локация и часова зона",
       infoLocationValue: "Варна, България",
       infoLocationSub:
         "Отворен за дистанционна работа и краткосрочна релокация",
       infoAvailabilityLabel: "Текуща наличност",
       infoAvailabilityValue: "Отворен за Junior позиции",
-      infoAvailabilitySub: "Full-time / Part-time / Remote",
+      infoAvailabilitySub: "Пълно / непълно работно време / дистанционно",
       cvTitle: "Curriculum Vitae",
       cvDesc:
         "Моята автобиография: образование, опит в Grenergy LLC, умения, проекти и контакти.",
       previewCv: "Преглед на CV",
-      downloadCv: "Изтегли CV",
-      copyLink: "Копирай линк",
-      linkCopied: "Линкът е копиран!",
+      downloadCv: "Изтеглете CV",
+      copyLink: "Копирайте връзката",
+      copyResumeLink: "Копирайте директната връзка към автобиографията",
+      resumeLink: "Връзка към автобиографията",
+      linkCopied: "Връзката е копирана!",
       scheduleTitle: "Запазете 15-минутен разговор",
       scheduleTag: "ОНЛАЙН КАЛЕНДАР",
       scheduleDesc:
         "Изберете удобно време в Google Meet или Zoom за кратък опознавателен разговор.",
-      scheduleBtn: "Запази час",
+      scheduleBtn: "Запазете час",
       writeDirectly: "Пишете ми директно",
       noEmailApp: "Не изисква имейл клиент",
       formName: "Вашето име",
@@ -801,11 +880,11 @@ export const translations: Record<Locale, Translations> = {
       formTopicCollab: "Сътрудничество",
       formTopicQuestion: "Въпрос",
       formMessage: "Здравей, Ярослав, …",
-      formSend: "Изпрати съобщение",
+      formSend: "Изпратете съобщение",
       formSending: "Изпращане…",
       formSentSuccess:
         "Съобщението е изпратено — обикновено отговарям в рамките на деня.",
-      formSendAnother: "Изпрати друго",
+      formSendAnother: "Изпратете друго съобщение",
       formErrInvalidEmail: "Този имейл не изглежда валиден — проверете го.",
       formErrCheckFields: "Проверете полетата във формата и опитайте отново.",
       formErrBlocked:
@@ -814,7 +893,7 @@ export const translations: Record<Locale, Translations> = {
       formErrNoConnection:
         "Няма връзка — проверете интернета си и опитайте отново.",
       channelsTitle: "Директни канали",
-      copy: "Копирай",
+      copy: "Копирайте",
       copied: "Копирано!",
       toastCopiedPrefix: "Копирано:",
       channels: {
@@ -824,7 +903,7 @@ export const translations: Record<Locale, Translations> = {
           status: "Отговор в рамките на деня",
           description:
             "Най-добрият начин за връзка — за работа, стажове или въпроси относно проектите ми.",
-          actionLabel: "Пиши",
+          actionLabel: "Пишете",
         },
         telegram: {
           indexTag: "Месинджър",
@@ -832,28 +911,31 @@ export const translations: Record<Locale, Translations> = {
           status: "Бърз отговор",
           description:
             "Най-бърза обратна връзка — обикновено в рамките на няколко часа.",
-          actionLabel: "Отвори",
+          actionLabel: "Отворете",
         },
         linkedin: {
           indexTag: "Мрежа",
           title: "LinkedIn",
           status: "Профил",
           description: "Професионален опит, образование и контакти.",
-          actionLabel: "Отвори",
+          actionLabel: "Отворете",
         },
         github: {
           indexTag: "Код",
           title: "GitHub",
-          status: "Open source",
+          status: "Отворен код",
           description: "Моят код — проекти, комити и отворени хранилища.",
-          actionLabel: "Отвори",
+          actionLabel: "Отворете",
         },
       },
     },
     footer: {
       rights: "Всички права запазени",
       backToTop: "Към началото",
+      githubProfile: "Профил в GitHub",
+      linkedinProfile: "Профил в LinkedIn",
     },
+    loading: { view: "Зареждане на страницата", modal: "Зареждане..." },
     cmdPalette: {
       placeholder: "Въведете команда или търсете проекти, CV, контакти…",
       groupActions: "Бързи действия",
@@ -862,34 +944,38 @@ export const translations: Record<Locale, Translations> = {
       groupPreferences: "Настройки",
       actionPreviewCv: "Преглед на CV (Quick Look)",
       actionPreviewCvSub: "Прочетете PDF автобиографията директно тук",
-      actionDownloadCv: "Изтегли CV (PDF)",
-      actionDownloadCvSub: "Запази Yaroslav_Krupoder_CV.pdf",
-      actionBookCall: "Запази 15-мин разговор",
+      actionDownloadCv: "Изтеглете CV (PDF)",
+      actionDownloadCvSub: "Запазете Yaroslav_Krupoder_CV.pdf",
+      actionBookCall: "Запазете 15-минутен разговор",
       actionBookCallSub: "Google Meet / Zoom календар",
-      actionCopyEmail: "Копирай имейл адрес",
-      actionEmailCopied: "Копирано в клипборда!",
-      actionOpenTelegram: "Пиши в Telegram",
-      actionOpenGithub: "Отвори GitHub профил",
-      actionOpenLinkedin: "Отвори LinkedIn профил",
-      actionCopyProfile: "Копирай профил за AI / ATS",
+      actionCopyEmail: "Копирайте имейл адреса",
+      actionEmailCopied: "Копирано в буфера за обмен!",
+      actionOpenTelegram: "Пишете в Telegram",
+      actionOpenGithub: "Отворете профила в GitHub",
+      actionOpenLinkedin: "Отворете профила в LinkedIn",
+      actionCopyProfile: "Копирайте профила за AI / ATS",
       actionCopyProfileSub: "Markdown резюме във формат /llms.txt",
       actionProfileCopied: "Профилът е копиран!",
       prefLanguage: "Смяна на език",
+      prefAnimationsSub: "Превключване на анимациите и фона",
+      navigateBadge: "Към",
+      enabledBadge: "ВКЛ.",
+      disabledBadge: "ИЗКЛ.",
       noResults: "Няма намерени команди или проекти.",
       footerHint: "↑↓ навигация · ↵ избор · Esc затваряне",
     },
     cvModal: {
       eyebrow: "CURRICULUM VITAE · БЪРЗ ПРЕГЛЕД",
       title: "Ярослав Круподер — Автобиография",
-      updatedBadge: "Обновено Окт 2026 · 1 стр.",
+      updatedBadge: "Обновено: октомври 2026 · 1 стр.",
       summaryEducation: "BSc Software Engineering · VUM (2025–Настояще)",
       summaryExperience: "AI Agent Developer Intern · Grenergy LLC (2026)",
       summaryStack: "Python · TypeScript · React · C# / .NET · Supabase",
-      openNewTab: "Отвори в нов раздел",
-      downloadPdf: "Изтегли PDF",
-      copyLink: "Копирай линк",
+      openNewTab: "Отворете в нов раздел",
+      downloadPdf: "Изтеглете PDF",
+      copyLink: "Копирайте връзката",
       linkCopied: "Копирано!",
-      close: "Затвори",
+      close: "Затворете",
       mobileSummaryNote:
         "Мобилно резюме — използвайте бутоните по-горе, за да отворите или изтеглите пълния PDF.",
       sectionSummary: "Резюме",

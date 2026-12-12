@@ -219,7 +219,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   className={`text-[10px] px-1.5 py-0.5 rounded-[2px] ${
                     isActive
                       ? "bg-canvas/15 text-canvas"
-                      : "bg-stroke text-stone"
+                      : "bg-stroke text-bone"
                   }`}
                 >
                   {String(count).padStart(2, "0")}
@@ -324,7 +324,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                             src={project.video ?? project.image ?? ""}
                             webm={project.webm}
                             poster={project.image}
-                            alt={`${project.title} screenshot`}
+                            alt={`${project.video ? t.projects.demo : t.projects.screenshot} ${project.title}`}
+                            playLabel={`${t.projects.playDemo} ${project.title}`}
                           />
                         )}
                         <div className="space-y-2">
@@ -378,11 +379,11 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                             <div className="text-xs font-mono text-granite space-y-2">
                               <div className="flex items-center gap-2">
                                 <Cpu className="w-3.5 h-3.5 text-signal" />
-                                <span>Modular Component Architecture</span>
+                                <span>{t.projects.modularArchitecture}</span>
                               </div>
                               <div className="flex items-center gap-2">
                                 <Terminal className="w-3.5 h-3.5 text-granite" />
-                                <span>Strict Separation of Concerns</span>
+                                <span>{t.projects.separationOfConcerns}</span>
                               </div>
                             </div>
                           )}
@@ -391,7 +392,9 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                         {/* Flagship Marker */}
                         <div className="pt-2 border-t border-stroke/60 flex items-center justify-between font-mono text-[10px] text-granite">
                           <span>{t.projects.featuredMarker}</span>
-                          <span className="text-metric">VERIFIED</span>
+                          <span className="text-metric">
+                            {t.projects.verified}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -422,7 +425,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control text-xs font-mono border border-signal/40 bg-signal/10 text-signal hover:bg-signal/20 transition-all font-medium"
-                            title="Visit live production service"
+                            title={t.projects.visitService}
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             <span>{t.projects.liveDemoBtn}</span>
@@ -434,7 +437,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control text-xs font-mono border border-stroke bg-canvas/60 text-stone hover:text-bone hover:border-graphite transition-all"
-                            title="View GitHub repository"
+                            title={t.projects.viewRepository}
                           >
                             <GithubIcon className="w-3.5 h-3.5" />
                             <span>{t.projects.codeBtn}</span>
@@ -486,7 +489,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                         src={project.video ?? project.image ?? ""}
                         webm={project.webm}
                         poster={project.image}
-                        alt={`${project.title} demo`}
+                        alt={`${project.video ? t.projects.demo : t.projects.screenshot} ${project.title}`}
+                        playLabel={`${t.projects.playDemo} ${project.title}`}
                       />
                     )}
 
@@ -541,7 +545,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-control text-xs font-mono border border-signal/35 bg-signal/10 text-signal hover:bg-signal/20 transition-all font-medium"
-                            title="Visit live site"
+                            title={t.projects.visitService}
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             <span>{t.projects.demoBtn}</span>
@@ -553,7 +557,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-control text-xs font-mono border border-stroke bg-canvas/60 text-stone hover:text-bone hover:border-graphite transition-all"
-                            title="View GitHub repository"
+                            title={t.projects.viewRepository}
                           >
                             <GithubIcon className="w-3.5 h-3.5" />
                             <span>{t.projects.codeBtn}</span>

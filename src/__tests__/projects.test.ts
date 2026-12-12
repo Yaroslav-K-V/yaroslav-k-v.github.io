@@ -121,8 +121,8 @@ describe("Projects data collection", () => {
         expect(group.skills.length).toBeGreaterThan(0);
       });
       const allSkills = groups.flatMap((g) => g.skills);
-      expect(allSkills).toContain("C# / .NET");
-      expect(allSkills).toContain("Blazor Pages");
+      expect(allSkills).toContain("C#");
+      expect(allSkills).toContain(".NET");
       expect(allSkills).not.toContain("Swift");
     });
   });

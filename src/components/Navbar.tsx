@@ -47,6 +47,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [varnaClock, setVarnaClock] = useState(() => formatVarnaTime());
   const shortcutLabel = useMemo(() => getShortcutLabel(), []);
   const langDropdownRef = useRef<HTMLDivElement | null>(null);
+  const langButtonRef = useRef<HTMLButtonElement | null>(null);
+  const langOptionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const prevOpenRef = useRef(false);
@@ -71,6 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setLangOpen(false);
+        langButtonRef.current?.focus();
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -159,6 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       window.addEventListener("keydown", handleKeyDown);
 
+      prevOpenRef.current = true;
       return () => {
         cancelAnimationFrame(timer);
         document.body.style.overflow = "";
@@ -234,14 +238,35 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Language Dropdown */}
           <div ref={langDropdownRef} className="relative shrink-0">
             <button
+              ref={langButtonRef}
               type="button"
               onClick={() => setLangOpen((prev) => !prev)}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setLangOpen(true);
+                  requestAnimationFrame(() =>
+                    langOptionRefs.current[
+                      LANGUAGES.findIndex((item) => item.code === locale)
+                    ]?.focus(),
+                  );
+                } else if (e.key === "Enter" || e.key === " ") {
+                  if (langOpen) return;
+                  e.preventDefault();
+                  setLangOpen(true);
+                  requestAnimationFrame(() =>
+                    langOptionRefs.current[
+                      LANGUAGES.findIndex((item) => item.code === locale)
+                    ]?.focus(),
+                  );
+                }
+              }}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-control border border-stroke bg-surface/80 hover:bg-stroke text-stone hover:text-bone text-xs font-mono transition-all shrink-0"
               aria-expanded={langOpen}
               aria-haspopup="listbox"
             >
               <Globe className="w-3.5 h-3.5 text-signal" aria-hidden="true" />
-              <span className="sr-only">Select language: </span>
+              <span className="sr-only">{t.nav.selectLanguage} </span>
               <span className="font-semibold uppercase tracking-wider">
                 {locale}
               </span>
@@ -255,19 +280,37 @@ export const Navbar: React.FC<NavbarProps> = ({
             {langOpen && (
               <div
                 role="listbox"
-                aria-label="Languages"
+                aria-label={t.nav.languages}
                 className="absolute right-0 mt-1.5 w-40 py-1 rounded-control bg-canvas border border-stroke shadow-2xl z-50"
               >
-                {LANGUAGES.map((item) => {
+                {LANGUAGES.map((item, index) => {
                   const isSelected = locale === item.code;
                   return (
                     <button
                       key={item.code}
+                      ref={(element) => {
+                        langOptionRefs.current[index] = element;
+                      }}
                       role="option"
                       aria-selected={isSelected}
+                      tabIndex={isSelected ? 0 : -1}
+                      onKeyDown={(e) => {
+                        let next: number;
+                        if (e.key === "ArrowDown")
+                          next = (index + 1) % LANGUAGES.length;
+                        else if (e.key === "ArrowUp")
+                          next =
+                            (index - 1 + LANGUAGES.length) % LANGUAGES.length;
+                        else if (e.key === "Home") next = 0;
+                        else if (e.key === "End") next = LANGUAGES.length - 1;
+                        else return;
+                        e.preventDefault();
+                        langOptionRefs.current[next]?.focus();
+                      }}
                       onClick={() => {
                         setLocale(item.code);
                         setLangOpen(false);
+                        langButtonRef.current?.focus();
                       }}
                       className={`w-full text-left px-3 py-1.5 text-xs font-mono flex items-center justify-between transition-colors ${
                         isSelected
@@ -276,7 +319,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase text-granite">
+                        <span className="text-[10px] font-bold uppercase text-stone">
                           {item.label}
                         </span>
                         <span>{item.full}</span>
@@ -327,7 +370,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={handleCopyEmail}
             data-umami-event="copy-email"
             className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-control border border-stroke text-stone hover:text-bone hover:border-signal/50 hover:bg-signal/10 transition-all shrink-0 whitespace-nowrap"
-            title={`Copy email (${contactsData.email})`}
+            title={`${t.nav.copyEmail} (${contactsData.email})`}
           >
             {copiedEmail ? (
               <>
@@ -363,7 +406,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               download="Yaroslav_Krupoder_CV.pdf"
               data-umami-event="nav-resume"
               className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-control border border-stroke text-stone hover:text-bone hover:border-graphite hover:bg-stroke/40 transition-all shrink-0 whitespace-nowrap"
-              title="Download Yaroslav Krupoder CV"
+              title={t.contacts.downloadCv}
             >
               <FileText className="w-3.5 h-3.5" />
               <span>{t.nav.resume}</span>
@@ -376,7 +419,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             ref={menuButtonRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 rounded-control border border-stroke text-granite hover:text-bone hover:bg-stroke/40 transition-colors shrink-0"
-            aria-label="Toggle menu"
+            aria-label={t.nav.toggleMenu}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-menu"
           >
@@ -433,10 +476,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onClick={() => setLocale(l.code)}
                       className={`px-2 py-0.5 rounded-[2px] uppercase transition-colors ${
                         locale === l.code
-                          ? "bg-[#ee6018] text-white font-bold"
+                          ? "bg-[#ee6018] text-canvas font-bold"
                           : "text-[#8a8380] hover:text-white"
                       }`}
-                      aria-label={`Switch language to ${l.full}`}
+                      aria-label={`${l.label} — ${t.nav.switchLanguage} ${l.full}`}
+                      aria-pressed={locale === l.code}
                     >
                       {l.label}
                     </button>

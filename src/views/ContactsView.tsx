@@ -441,11 +441,11 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
                     contactsData.resumeUrl,
                     window.location.origin,
                   ).toString(),
-                  "Resume URL",
+                  t.contacts.resumeLink,
                 )
               }
               className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-control border border-stroke bg-canvas/60 text-bone font-mono text-xs hover:border-graphite transition-colors"
-              title="Copy Resume Direct Link"
+              title={t.contacts.copyResumeLink}
             >
               {copiedKey === "resume" ? (
                 <>
@@ -488,7 +488,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               data-umami-event="book-call"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-control bg-signal hover:bg-[#ff6f24] text-chalk font-mono text-sm font-bold tracking-tight transition-all transform active:scale-[0.98] shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-control bg-signal hover:bg-[#ff6f24] text-canvas font-mono text-sm font-bold tracking-tight transition-all transform active:scale-[0.98] shrink-0"
             >
               <Calendar className="w-4 h-4" />
               <span>{t.contacts.scheduleBtn}</span>
@@ -603,6 +603,11 @@ export const ContactsView: React.FC<ContactsViewProps> = ({
             </div>
           ))}
         </div>
+
+        <p className="text-xs font-mono text-stone pt-2">
+          Based in Bulgaria · Open to relocating for a summer 2027 internship,
+          including through Erasmus+.
+        </p>
       </section>
 
       {/* Floating Copied Toast Notification */}

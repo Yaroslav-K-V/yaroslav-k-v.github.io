@@ -1,4 +1,5 @@
 import React from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface RouteLoaderProps {
   label?: string;
@@ -8,9 +9,8 @@ interface RouteLoaderProps {
  * Minimalist technical loader in the site's dark Factory aesthetic.
  * Uses pure CSS animations to guarantee instantaneous rendering without heavy runtime overhead.
  */
-export const RouteLoader: React.FC<RouteLoaderProps> = ({
-  label = "Loading view",
-}) => {
+export const RouteLoader: React.FC<RouteLoaderProps> = ({ label }) => {
+  const { t } = useLanguage();
   return (
     <div
       role="status"
@@ -42,7 +42,7 @@ export const RouteLoader: React.FC<RouteLoaderProps> = ({
         {/* Monospace status label */}
         <div className="flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase text-[#8a8380]">
           <span className="w-1.5 h-1.5 rounded-[1px] bg-[#ee6018] animate-pulse" />
-          <span>{label}</span>
+          <span>{label ?? t.loading.view}</span>
           <span className="inline-block animate-pulse">...</span>
         </div>
       </div>
@@ -51,6 +51,7 @@ export const RouteLoader: React.FC<RouteLoaderProps> = ({
 };
 
 export const ModalLoader: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <div
       role="status"
@@ -77,7 +78,7 @@ export const ModalLoader: React.FC = () => {
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase text-[#8a8380]">
           <span className="w-1.5 h-1.5 rounded-[1px] bg-[#ee6018] animate-pulse" />
-          <span>Loading...</span>
+          <span>{t.loading.modal}</span>
         </div>
       </div>
     </div>

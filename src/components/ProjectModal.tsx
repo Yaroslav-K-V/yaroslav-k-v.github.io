@@ -176,7 +176,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 src={activeProject.video ?? activeProject.image ?? ""}
                 webm={activeProject.webm}
                 poster={activeProject.image}
-                alt={`${activeProject.title} demo`}
+                alt={`${activeProject.video ? t.projects.demo : t.projects.screenshot} ${activeProject.title}`}
+                playLabel={`${t.projects.playDemo} ${activeProject.title}`}
               />
             )}
 

@@ -25,6 +25,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
 }) => {
   const { locale, t } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [linkCopied, setLinkCopied] = useState(false);
   const [isMobileView, setIsMobileView] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
@@ -57,6 +58,7 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
     if (isOpen) {
       if (!dialog.open) {
         dialog.showModal();
+        requestAnimationFrame(() => closeButtonRef.current?.focus());
       }
     } else if (dialog.open) {
       dialog.close();
@@ -127,6 +129,31 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
       aria-labelledby="cv-modal-title"
       {...({ closedby: "any" } as React.HTMLAttributes<HTMLDialogElement>)}
       onClose={handleDialogClose}
+      onKeyDown={(event) => {
+        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const controls = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter(
+          (element) =>
+            element.tabIndex >= 0 &&
+            element.getClientRects().length > 0 &&
+            !element.closest("[inert], [hidden]"),
+        );
+        if (controls.length === 0) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        }
+      }}
       className="m-auto w-[calc(100%-1.5rem)] max-w-4xl h-[88dvh] rounded-panel bg-surface text-bone border border-stroke shadow-2xl p-0 backdrop:bg-canvas/80 backdrop:backdrop-blur-md open:flex open:flex-col overflow-hidden"
     >
       {/* Top Action Header */}
@@ -177,12 +204,13 @@ export const CvPreviewModal: React.FC<CvPreviewModalProps> = ({
           </a>
           <form method="dialog">
             <button
+              ref={closeButtonRef}
               type="submit"
               autoFocus
               className="inline-flex items-center justify-center px-2.5 py-1.5 [@media(pointer:coarse)]:min-h-[44px] [@media(pointer:coarse)]:min-w-[44px] rounded-control border border-stroke bg-canvas hover:border-graphite font-mono text-xs text-stone hover:text-bone transition-colors"
-              aria-label={t.cvModal.close}
+              aria-label={`${t.cvModal.close} [Esc]`}
             >
-              <span className="hidden sm:inline">[Esc]</span>
+              <span className="hidden sm:inline">{t.cvModal.close} [Esc]</span>
               <span className="sm:hidden" aria-hidden="true">
                 ✕
               </span>

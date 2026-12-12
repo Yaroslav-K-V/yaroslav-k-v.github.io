@@ -9,63 +9,38 @@ export interface SkillGroup {
 // Mirrors the "Technical Skills" section of public/cv.pdf.
 export const skillGroups: SkillGroup[] = [
   {
-    id: "languages",
-    title: "Programming Languages",
+    id: "programming",
+    title: "Programming",
+    skills: ["Python", "C#", "JavaScript", "SQL", "HTML/CSS"],
+  },
+  {
+    id: "web-data",
+    title: "Web & Data",
     skills: [
-      "Python",
-      "TypeScript",
-      "SQL",
-      "C# / .NET",
-      "Blazor Pages",
-      "JavaScript",
-      "HTML/CSS",
+      ".NET",
+      "Flask",
+      "REST APIs",
+      "PostgreSQL",
+      "Supabase",
+      "pandas",
+      "Jupyter Notebook",
     ],
   },
   {
     id: "ai",
-    title: "AI & Agentic Systems",
+    title: "AI & Automation",
     skills: [
-      "Agentic AI Development",
+      "LLM integration",
       "Model Context Protocol (MCP)",
-      "Claude Code",
-      "LLM Integration",
       "RAG",
-      "Prompt Engineering",
-      "LangChain",
-      "AST Analysis",
-    ],
-  },
-  {
-    id: "fullstack",
-    title: "Full-Stack & Cloud",
-    skills: [
-      "React",
-      "PostgreSQL",
-      "Supabase",
-      "Row-Level Security (RLS)",
-      "OAuth 2.1",
-      "REST APIs",
-      "Stripe Billing",
-      "Resend",
-      "VPS (Linux)",
-      "Docker",
+      "prompt engineering",
+      "Claude Code",
     ],
   },
   {
     id: "tools",
     title: "Tools & Practices",
-    skills: [
-      "Git",
-      "CI/CD",
-      "pytest",
-      "Jupyter Notebook",
-      "PyCharm",
-      "Visual Studio",
-      "Xcode",
-      "OOP",
-      "SDLC",
-      "Agile",
-    ],
+    skills: ["Git", "CI/CD", "Linux/VPS", "pytest", "OOP", "Agile"],
   },
 ];
 
@@ -81,7 +56,7 @@ export const certifications: CertificationItem[] = [
   {
     provider: "DataArt",
     title: "IT Camp 2026: Build Your Edge",
-    date: "Dec 2026",
+    date: "Nov 2026",
     detail:
       "Credential ID: 28e98e7346174c3c97f82e4516572895 • DataArt IT Camp 2026",
     credentialUrl:
@@ -140,7 +115,7 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
     {
       provider: "DataArt",
       title: "IT Camp 2026: Build Your Edge",
-      date: "Гру 2026",
+      date: "Лис 2026",
       detail:
         "Credential ID: 28e98e7346174c3c97f82e4516572895 • DataArt IT Camp 2026",
       credentialUrl:
@@ -196,7 +171,7 @@ const certificationsByLocale: Record<Locale, CertificationItem[]> = {
     {
       provider: "DataArt",
       title: "IT Camp 2026: Build Your Edge",
-      date: "Дек 2026",
+      date: "Ное 2026",
       detail:
         "Credential ID: 28e98e7346174c3c97f82e4516572895 • DataArt IT Camp 2026",
       credentialUrl:

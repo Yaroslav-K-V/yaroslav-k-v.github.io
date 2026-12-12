@@ -7,23 +7,22 @@ export const projects: Project[] = [
     slug: "meetbadi",
     title: "meetbadi.com",
     subtitle:
-      "Production meeting platform — sole full-stack developer (internship)",
+      "Live AI meeting assistant — web app, Chrome extension & Supabase backend",
     description:
-      "Live web platform I developed and maintained as the sole developer during my Grenergy LLC Erasmus+ traineeship: web app, Chrome extension, and Supabase backend.",
+      "Worked on MeetBadi, a live AI meeting assistant with a web app, Chrome extension, and Supabase backend, using AI-assisted development.",
     categories: ["fullstack", "ai"],
     badge: "Live Service",
     features: [
-      "Updated web app layouts and features, fixed bugs, and kept existing pages and tools running.",
-      "Worked across the stack: TypeScript/JavaScript frontend and Chrome extension, Supabase/PostgreSQL data views.",
-      "Connected third-party services (OpenRouter, Stripe, Resend) via REST APIs with authentication and error handling.",
-      "Debugged data and integration issues reported by users; wrote docs for handover.",
+      "Worked on MeetBadi, a live AI meeting assistant with a web app, Chrome extension, and Supabase backend, using AI-assisted development.",
+      "Added voice activity detection to MeetBadi's Chrome extension so it could detect speech before sending audio for transcription.",
+      "Added a release check that blocks builds when the Chrome extension requests new permissions.",
     ],
     architecture: [
-      "Frontend: web app + Chrome extension (TypeScript/JavaScript)",
-      "Backend & data: Supabase / PostgreSQL dashboards and tooling views",
-      "Integrations: REST APIs (OpenRouter, Stripe, Resend)",
+      "Frontend: web app + Chrome extension (JavaScript)",
+      "Backend & data: Supabase / PostgreSQL",
+      "Integrations: REST APIs, voice activity detection (VAD)",
     ],
-    note: "Erasmus+ Traineeship at Grenergy LLC (Jun–Aug 2026) — sole full-stack developer.",
+    note: "Erasmus+ Traineeship at Grenergy LLC (Jun–Aug 2026).",
     tech: [
       "TypeScript",
       "JavaScript",
@@ -206,7 +205,7 @@ const projectTranslations: Record<
         "Оновлював верстку та функціональність веб-застосунку, виправляв баги та підтримував стабільну роботу сервісів.",
         "Працював на всіх рівнях стеку: фронтенд і розширення Chrome на TypeScript/JavaScript, подання даних у Supabase/PostgreSQL.",
         "Інтегрував сторонні сервіси (OpenRouter, Stripe, Resend) через REST API з автентифікацією та обробкою помилок.",
-        "Налагоджував проблеми з даними та інтеграціями за зверненнями користувачів; писав технічну документацію для передачі справ.",
+        "Усував проблеми з даними та інтеграціями за зверненнями користувачів; писав технічну документацію для передачі справ.",
       ],
       architecture: [
         "Фронтенд: веб-застосунок + розширення Chrome (TypeScript/JavaScript)",
@@ -274,7 +273,7 @@ const projectTranslations: Record<
         "192 автоматичні перевірки, гейти SwiftLint / Periphery / jscpd та GitHub Actions CI — такий самий стандарт якості, як для ручного коду.",
       ],
       architecture: [
-        "Процес: специфікація → реалізація агентом → рев'ю → тести → документація",
+        "Процес: специфікація → реалізація агентом → перевірка коду → тести → документація",
         "Ядро: Swift-пакет із протокольними менеджерами без UI-залежностей",
         "Доставка: скриптове збирання .app бандла з версіонованими релізами",
       ],
@@ -366,11 +365,11 @@ const projectTranslations: Record<
     hotspotguard: {
       subtitle: "macOS Wi-Fi watchdog — изграден с AI агенти (Swift)",
       description:
-        "Практика в агентната разработка: macOS приложение в меню лентата, което следи реалната интернет свързаност и презакача Wi-Fi хотспотове — специфицирано и ръководено от мен, реализирано с AI агенти.",
+        "Практика в агентната разработка: macOS приложение в лентата с менюта, което следи реалната интернет свързаност и свързва отново Wi-Fi хотспотове — специфицирано и ръководено от мен, реализирано с AI агенти.",
       features: [
         "Агентна разработка: първо архитектура и спецификации, код чрез AI агенти, пълен преглед и верификация от мен.",
-        "Икона за статус в меню лентата: зелена (онлайн), жълта (свързване), червена (офлайн), сива (пауза).",
-        "Реални TCP handshake проверки — улавя captive портали и увиснали връзки, които изглеждат активни.",
+        "Икона за статус в лентата с менюта: зелена (онлайн), жълта (свързване), червена (офлайн), сива (пауза).",
+        "Проверки чрез реално TCP ръкостискане — открива captive портали и прекъснати връзки, които изглеждат активни.",
         "Набор от 192 автоматични теста, SwiftLint / Periphery / jscpd проверки и GitHub Actions CI.",
       ],
       architecture: [

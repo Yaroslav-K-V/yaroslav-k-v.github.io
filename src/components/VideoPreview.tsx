@@ -6,6 +6,7 @@ interface VideoPreviewProps {
   webm?: string;
   poster?: string;
   alt: string;
+  playLabel?: string;
   className?: string;
 }
 
@@ -19,6 +20,7 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
   webm,
   poster,
   alt,
+  playLabel,
   className = "w-full aspect-video max-h-80 object-contain bg-[#101010]",
 }) => {
   const [tapped, setTapped] = useState(false);
@@ -162,12 +164,12 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
             setTapped(true);
           }}
           className="relative flex items-center justify-center w-full aspect-video bg-[#101010] overflow-hidden cursor-pointer"
-          aria-label={`Play ${alt}`}
+          aria-label={playLabel ?? alt}
         >
           {poster ? (
             <img
               src={poster}
-              alt={alt}
+              alt=""
               loading="lazy"
               decoding="async"
               className={`${className} h-full`}
@@ -194,6 +196,7 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
     >
       <video
         ref={videoRef}
+        aria-label={alt}
         poster={poster}
         autoPlay={tapped}
         muted

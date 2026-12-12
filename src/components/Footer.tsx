@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="me noopener noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-bone transition-colors"
-              aria-label="GitHub Profile"
+              aria-label={t.footer.githubProfile}
             >
               <GithubIcon className="w-3.5 h-3.5" />
               <span>GitHub</span>
@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
               target="_blank"
               rel="me noopener noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-bone transition-colors"
-              aria-label="LinkedIn Profile"
+              aria-label={t.footer.linkedinProfile}
             >
               <LinkedinIcon className="w-3.5 h-3.5" />
               <span>LinkedIn</span>
